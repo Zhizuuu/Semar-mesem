@@ -6,6 +6,98 @@
 * License: https://bootstrapmade.com/license/
 */
 
+/**
+ * Tema Nusantara: mode terang / gelap
+ * - Belum ada pilihan tersimpan: tema mengikuti pengaturan perangkat (diatur di CSS).
+ * - Tombol di header menyimpan pilihan pengunjung di localStorage ("semar-theme").
+ * Dibungkus try/catch dan dipisah dari kode template agar tidak saling mengganggu.
+ */
+(function() {
+  "use strict";
+  try {
+    var KEY = 'semar-theme';
+    var root = document.documentElement;
+    var lightQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+    var btn = null;
+    var icon = null;
+
+    function readStored() {
+      try {
+        var v = localStorage.getItem(KEY);
+        return (v === 'light' || v === 'dark') ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writeStored(v) {
+      try { localStorage.setItem(KEY, v); } catch (e) { /* mode privat: abaikan */ }
+    }
+
+    // Tema yang sedang tampil: pilihan tersimpan, atau pengaturan perangkat (default gelap)
+    function effective() {
+      var s = readStored();
+      if (s) return s;
+      return (lightQuery && lightQuery.matches) ? 'light' : 'dark';
+    }
+
+    function paint() {
+      if (!btn) return;
+      var isDark = effective() === 'dark';
+      var label = isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap';
+      icon.className = 'bi ' + (isDark ? 'bi-sun' : 'bi-moon-stars');
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+
+    function build() {
+      var container = document.querySelector('#header .container') || document.querySelector('.header .container');
+      if (!container) return;
+
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-toggle';
+      icon = document.createElement('i');
+      icon.setAttribute('aria-hidden', 'true');
+      btn.appendChild(icon);
+
+      // Bungkus tombol tema + tombol "Book a Table" agar susunan header tidak bergeser
+      var cta = container.querySelector('.btn-getstarted');
+      var wrap = document.createElement('div');
+      wrap.className = 'header-actions';
+      if (cta) {
+        container.insertBefore(wrap, cta);
+        wrap.appendChild(btn);
+        wrap.appendChild(cta);
+      } else {
+        container.appendChild(wrap);
+        wrap.appendChild(btn);
+      }
+
+      btn.addEventListener('click', function() {
+        var next = effective() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        writeStored(next);
+        paint();
+      });
+      paint();
+    }
+
+    var saved = readStored();
+    if (saved) root.setAttribute('data-theme', saved);
+
+    if (lightQuery) {
+      if (lightQuery.addEventListener) lightQuery.addEventListener('change', paint);
+      else if (lightQuery.addListener) lightQuery.addListener(paint);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+    else build();
+  } catch (e) {
+    /* tema tidak boleh mengganggu fungsi lain */
+  }
+})();
+
 (function() {
   "use strict";
 
