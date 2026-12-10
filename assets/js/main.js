@@ -61,7 +61,7 @@
       icon.setAttribute('aria-hidden', 'true');
       btn.appendChild(icon);
 
-      // Bungkus tombol tema + tombol "Book a Table" agar susunan header tidak bergeser
+      // Bungkus tombol tema agar susunan header tidak bergeser
       var cta = container.querySelector('.btn-getstarted');
       var wrap = document.createElement('div');
       wrap.className = 'header-actions';
@@ -265,4 +265,127 @@
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
+})();
+
+
+/**
+ * Pencarian header: cari halaman, menu, dan layanan (data di assets/js/search-index.js)
+ */
+(function () {
+  "use strict";
+  var form = document.getElementById('headerSearch');
+  var input = document.getElementById('headerSearchInput');
+  var list = document.getElementById('headerSearchResults');
+  var data = window.SEMAR_SEARCH_INDEX || [];
+  if (!form || !input || !list) return;
+
+  var MAX = 8;
+  var active = -1;
+
+  function norm(str) {
+    return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' dan ');
+  }
+
+  function search(q) {
+    var tokens = norm(q).split(/\s+/).filter(Boolean);
+    if (!tokens.length) return [];
+    var out = [];
+    data.forEach(function (item) {
+      var title = norm(item.t);
+      var hay = title + ' ' + norm(item.d) + ' ' + norm(item.c);
+      var score = 0;
+      for (var i = 0; i < tokens.length; i++) {
+        if (hay.indexOf(tokens[i]) === -1) return;
+        if (title.indexOf(tokens[i]) === 0) score += 3;
+        else if (title.indexOf(tokens[i]) > -1) score += 2;
+        else score += 1;
+      }
+      out.push({ item: item, score: score });
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out.slice(0, MAX).map(function (o) { return o.item; });
+  }
+
+  function isExternal(u) { return /^https?:\/\//i.test(u); }
+
+  function open(item) {
+    if (isExternal(item.u)) window.open(item.u, '_blank', 'noopener');
+    else window.location.href = item.u;
+  }
+
+  function close() {
+    list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    active = -1;
+  }
+
+  function setActive(n) {
+    var links = list.querySelectorAll('a');
+    if (!links.length) return;
+    active = (n + links.length) % links.length;
+    links.forEach(function (a, i) { a.classList.toggle('is-active', i === active); });
+    links[active].scrollIntoView({ block: 'nearest' });
+  }
+
+  function render() {
+    var q = input.value.trim();
+    list.innerHTML = '';
+    active = -1;
+    if (!q) { close(); return []; }
+
+    var results = search(q);
+    if (!results.length) {
+      var empty = document.createElement('li');
+      empty.className = 'hs-empty';
+      empty.textContent = 'Tidak ada hasil untuk "' + q + '"';
+      list.appendChild(empty);
+    }
+    results.forEach(function (item) {
+      var li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      var a = document.createElement('a');
+      a.href = item.u;
+      if (isExternal(item.u)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      var title = document.createElement('span');
+      title.className = 'hs-title';
+      title.textContent = item.t;
+      if (isExternal(item.u)) {
+        var ic = document.createElement('i');
+        ic.className = 'bi bi-box-arrow-up-right';
+        ic.setAttribute('aria-hidden', 'true');
+        title.appendChild(ic);
+      }
+      var meta = document.createElement('span');
+      meta.className = 'hs-meta';
+      meta.textContent = item.d && item.d !== item.c ? item.c + ' \u00B7 ' + item.d : item.c;
+      a.appendChild(title);
+      a.appendChild(meta);
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    return results;
+  }
+
+  input.addEventListener('input', render);
+  input.addEventListener('focus', function () { if (input.value.trim()) render(); });
+
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) render(); setActive(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === 'Escape') { close(); input.blur(); }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var results = render();
+    if (!results.length) return;
+    open(results[active > -1 ? active : 0]);
+    close();
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!form.contains(e.target)) close();
+  });
 })();

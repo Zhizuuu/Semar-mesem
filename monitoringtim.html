@@ -58,18 +58,18 @@
           <!-- <li><a href="#gallery">Gallery</a></li> -->
           <li class="dropdown" class="active"><a href="datastorage.html"><span>Data Storage System</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="#">Administrasi & Kepegawaian</a></li>
-              <li><a href="#">Manajemen Data & Statistik</a></li>
-              <li><a href="#">Dokumentasi & Arsip</a></li>
-              <li><a href="#">Evaluasi & Monitoring</a></li>
+              <li><a href="administrasi-kepegawaian.html">Administrasi & Kepegawaian</a></li>
+              <li><a href="manajemen-data-statistik.html">Manajemen Data & Statistik</a></li>
+              <li><a href="dokumentasi-arsip.html">Dokumentasi & Arsip</a></li>
+              <li><a href="evaluasi-monitoring.html">Evaluasi & Monitoring</a></li>
             </ul>
           </li>
           <li class="dropdown"><a href="officialwebsite.html"><span>Official Website</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="#">Platform Utama</a></li>
-              <li><a href="#">Sistem Keuangan</a></li>
-              <li><a href="#">Sistem Informasi</a></li>
-              <li><a href="#">Data & Rekaman</a></li>
+              <li><a href="platform-utama.html">Platform Utama</a></li>
+              <li><a href="sistem-keuangan.html">Sistem Keuangan</a></li>
+              <li><a href="sistem-informasi.html">Sistem Informasi</a></li>
+              <li><a href="data-rekaman.html">Data & Rekaman</a></li>
             </ul>
           </li>
           <li class="dropdown"><a href="monitoringtim.html"><span>Monitoring Tim Kerja</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
@@ -84,12 +84,15 @@
               <li><a href="https://s.id/rbzi-3518">Sakip, ZI, dan EPSS</a></li>
             </ul>
           </li>
-          <li><a href="#contact">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <a class="btn-getstarted" href="index.html#book-a-table">Book a Table</a>
+      <form class="header-search" id="headerSearch" role="search" action="#" autocomplete="off">
+        <input type="search" id="headerSearchInput" class="header-search-input" placeholder="Cari layanan..." aria-label="Cari layanan" aria-controls="headerSearchResults" aria-expanded="false" autocomplete="off">
+        <button type="submit" class="header-search-btn" aria-label="Cari"><i class="bi bi-search" aria-hidden="true"></i></button>
+        <ul class="header-search-results" id="headerSearchResults" role="listbox" hidden></ul>
+      </form>
 
     </div>
   </header>
@@ -246,6 +249,7 @@
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Main JS File -->
+  <script src="assets/js/search-index.js"></script>
   <script src="assets/js/main.js"></script>
 
 </body>

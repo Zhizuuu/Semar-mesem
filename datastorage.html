@@ -58,18 +58,18 @@
           <!-- <li><a href="#gallery">Gallery</a></li> -->
           <li class="dropdown" class="active"><a href="datastorage.html"><span>Data Storage System</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="#administrasi-kepegawaian">Administrasi & Kepegawaian</a></li>
-              <li><a href="#manajemen-data-statistik">Manajemen Data & Statistik</a></li>
-              <li><a href="#dokumentasi-arsip">Dokumentasi & Arsip</a></li>
-              <li><a href="#evaluasi-monitoring">Evaluasi & Monitoring</a></li>
+              <li><a href="administrasi-kepegawaian.html">Administrasi & Kepegawaian</a></li>
+              <li><a href="manajemen-data-statistik.html">Manajemen Data & Statistik</a></li>
+              <li><a href="dokumentasi-arsip.html">Dokumentasi & Arsip</a></li>
+              <li><a href="evaluasi-monitoring.html">Evaluasi & Monitoring</a></li>
             </ul>
           </li>
           <li class="dropdown"><a href="officialwebsite.html"><span>Official Website</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="#">Platform Utama</a></li>
-              <li><a href="#">Sistem Keuangan</a></li>
-              <li><a href="#">Sistem Informasi</a></li>
-              <li><a href="#">Data & Rekaman</a></li>
+              <li><a href="platform-utama.html">Platform Utama</a></li>
+              <li><a href="sistem-keuangan.html">Sistem Keuangan</a></li>
+              <li><a href="sistem-informasi.html">Sistem Informasi</a></li>
+              <li><a href="data-rekaman.html">Data & Rekaman</a></li>
             </ul>
           </li>
           <li class="dropdown"><a href="monitoringtim.html"><span>Monitoring Tim Kerja</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
@@ -84,12 +84,15 @@
               <li><a href="https://s.id/rbzi-3518">Sakip, ZI, dan EPSS</a></li>
             </ul>
           </li>
-          <li><a href="#contact">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <a class="btn-getstarted" href="index.html#book-a-table">Book a Table</a>
+      <form class="header-search" id="headerSearch" role="search" action="#" autocomplete="off">
+        <input type="search" id="headerSearchInput" class="header-search-input" placeholder="Cari layanan..." aria-label="Cari layanan" aria-controls="headerSearchResults" aria-expanded="false" autocomplete="off">
+        <button type="submit" class="header-search-btn" aria-label="Cari"><i class="bi bi-search" aria-hidden="true"></i></button>
+        <ul class="header-search-results" id="headerSearchResults" role="listbox" hidden></ul>
+      </form>
 
     </div>
   </header>
@@ -112,57 +115,41 @@
 
       <!-- Box 1 -->
     <div class="col-lg-3 col-md-6" id="administrasi-kepegawaian">
-        <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+        <div class="icon-box portal-card d-flex flex-column justify-content-center align-items-center">
             <i class="bi bi-clipboard-data"></i>
             <h4>Administrasi dan Kepegawaian</h4>
 
-            <a href="https://drive.google.com/drive/folders/1VdwITICUp-mPm12sZ76Lzkrydg5S_cnj"
-                class="btn-buka"
-                target="_blank"
-                rel="noopener noreferrer">Buka
-            </a>
+            <a href="administrasi-kepegawaian.html" class="btn-buka" aria-label="Buka Administrasi dan Kepegawaian">Buka</a>
         </div>
     </div>
 
       <!-- Box 2 -->
       <div class="col-lg-3 col-md-6" id="manajemen-data-statistik">
-        <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+        <div class="icon-box portal-card d-flex flex-column justify-content-center align-items-center">
           <i class="bi bi-database"></i>
           <h4>Manajemen Data dan Statistik</h4>
 
-            <a href="https://drive.google.com/drive/folders/1RTHBLEjIy4WMycXUIRn5wofRsCKaGVLy"
-                class="btn-buka"
-                target="_blank"
-                rel="noopener noreferrer">Buka
-            </a>
+            <a href="manajemen-data-statistik.html" class="btn-buka" aria-label="Buka Manajemen Data dan Statistik">Buka</a>
         </div>
       </div>
 
       <!-- Box 3 -->
       <div class="col-lg-3 col-md-6" id="dokumentasi-arsip">
-        <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+        <div class="icon-box portal-card d-flex flex-column justify-content-center align-items-center">
           <i class="bi bi-bar-chart"></i>
           <h4>Dokumentasi dan Arsip</h4>
 
-            <a href="https://drive.google.com/drive/folders/1yj2sfVwrpFuPIwjWIQ1tcbN-52R0iL4q"
-                class="btn-buka"
-                target="_blank"
-                rel="noopener noreferrer">Buka
-            </a>
+            <a href="dokumentasi-arsip.html" class="btn-buka" aria-label="Buka Dokumentasi dan Arsip">Buka</a>
         </div>
       </div>
 
       <!-- Box 4 -->
       <div class="col-lg-3 col-md-6" id="evaluasi-monitoring">
-        <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+        <div class="icon-box portal-card d-flex flex-column justify-content-center align-items-center">
           <i class="bi bi-graph-up-arrow"></i>
           <h4>Evaluasi dan Monitoring</h4>
 
-            <a href="https://drive.google.com/drive/folders/1zDyPGxfmpx_lndMo84GEqHyMOB-IodCj"
-                class="btn-buka"
-                target="_blank"
-                rel="noopener noreferrer">Buka
-            </a>
+            <a href="evaluasi-monitoring.html" class="btn-buka" aria-label="Buka Evaluasi dan Monitoring">Buka</a>
         </div>
       </div>
 
@@ -172,515 +159,6 @@
 
 </section>
 <!-- /DATA STORAGE SYTEM -->
-
-<!-- Administrasi & Kepegawaian -->
-
-<section class="service-section">
-
-    <div class="section-heading">
-        <div>
-            <h2>Administrasi & Kepegawaian</h2>
-        </div>
-
-        <span class="total-service">08 Layanan</span>
-    </div>
-
-    <div class="service-grid">
-
-        <!-- CARD 1 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/MITRA.png" alt="MITRA">
-            </div>
-
-            <div class="service-info">
-                <h3>MITRA</h3>
-                <p>Data Mitra Statistik BPS Nganjuk</p>
-                <a href="https://drive.google.com/drive/folders/1VdwITICUp-mPm12sZ76Lzkrydg5S_cnj" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 2 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/CAMPHION.png" alt="CHAMPION">
-            </div>
-
-            <div class="service-info">
-                <h3>CHAMPION</h3>
-                <p>Storage Kegiatan Pegawai Berprestasi</p>
-                <a href="https://drive.google.com/drive/folders/1RTHBLEjIy4WMycXUIRn5wofRsCKaGVLy" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 3 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/ASN LAPOR.png" alt="ASN Lapor">
-            </div>
-
-            <div class="service-info">
-                <h3>ASN Lapor</h3>
-                <p>Monitoring Pelaporan ASN</p>
-                <a href="https://drive.google.com/drive/folders/1yj2sfVwrpFuPIwjWIQ1tcbN-52R0iL4q" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 4 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/APEL.png" alt="APEL">
-            </div>
-
-            <div class="service-info">
-                <h3>APEL</h3>
-                <p>Storage Kegiatan Apel Senin Pagi</p>
-                <a href="https://drive.google.com/drive/folders/1zDyPGxfmpx_lndMo84GEqHyMOB-IodCj" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 5 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/BPS NGANJUK PEDULI.png" alt="BPS Nganjuk Peduli">
-            </div>
-
-            <div class="service-info">
-                <h3>BPS Nganjuk Peduli</h3>
-                <p>Storage Kegiatan BPS Nganjuk Peduli</p>
-                <a href="https://drive.google.com/drive/folders/1HfR5nkGoLIcJQWnhxHm2n0MqhJF7zEhb" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 6 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/MEETING DOCS.png" alt="Meeting Docs">
-            </div>
-
-            <div class="service-info">
-                <h3>Meeting Docs</h3>
-                <p>Storage Notulensi Rapat</p>
-                <a href="https://drive.google.com/drive/folders/1-4HZT3GbzqgTlpq2vBkYS94rIGOqQNh8" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 7 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/CKP ONLINE.png" alt="CKP Online">
-            </div>
-
-            <div class="service-info">
-                <h3>CKP Online</h3>
-                <p>Pelaporan CKP Pegawai BPS Nganjuk</p>
-                <a href="https://drive.google.com/drive/folders/1p12i8KrI-PdWSZjRsK8uXmGS_ZzbVhbE" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 8 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/SURAT.png" alt="Meeting Docs">
-            </div>
-
-            <div class="service-info">
-                <h3>Surat</h3>
-                <p>Storage Data Surat Keluar Masuk</p>
-                <a href="https://drive.google.com/drive/folders/1kif9d4z41gVyJYrL7id7MCUWDY7HxF5m" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- /Administrasi & Kepegawaian -->
-
-
-<!-- Manajemen Data & Statistik -->
-<section class="service-section">
-
-    <div class="section-heading">
-        <div>
-            <h2>Manajemen Data & Statistik</h2>
-        </div>
-
-        <span class="total-service">06 Layanan</span>
-    </div>
-
-    <div class="service-grid">
-
-        <!-- CARD 1 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/SATU DATA NGANJUK.png" alt="MITRA">
-            </div>
-
-            <div class="service-info">
-                <h3>Satu Data Nganjuk</h3>
-                <p>Storage Kegiatan Satu Data Indonesia di BPS Nganjuk</p>
-                <a href="https://drive.google.com/drive/folders/1iSTzirDyiGura8nBPkTKfPlAKDMfce6i" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 2 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/DESA CANTIK.png" alt="CHAMPION">
-            </div>
-
-            <div class="service-info">
-                <h3>Desa Cantik</h3>
-                <p>Storage Kegiatan Desa Cantik di BPS Nganjuk</p>
-                <a href="https://drive.google.com/drive/folders/1EAhOfr6tMqQC2oOx7OC7T6H0dOeEMBIl" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 3 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/REGSOSEK.png" alt="ASN Lapor">
-            </div>
-
-            <div class="service-info">
-                <h3>Regsosek</h3>
-                <p>Storage Kegiatan Regsosek 2022</p>
-                <a href="https://drive.google.com/drive/folders/1hVMveoGCesqOzdN6ZFDoAmWbeIYpNUi6" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 4 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/ST 2023.png" alt="APEL">
-            </div>
-
-            <div class="service-info">
-                <h3>ST2023</h3>
-                <p>Storage Kegiatan Sensus Pertanian 2023</p>
-                <a href="https://drive.google.com/drive/folders/1ixsqLanChDzMvmq8omXY7uP2z-lrdedo" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 5 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/SATU DATA NGANJUK.png" alt="BPS Nganjuk Peduli">
-            </div>
-
-            <div class="service-info">
-                <h3>Satu Data Indonesia</h3>
-                <p>Storage Kegiatan SDI</p>
-                <a href="https://drive.google.com/drive/folders/1LDK1glN-eL5iTpkFai0VAvp254YW3XqM" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 6 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/SIMONIK.png" alt="Meeting Docs">
-            </div>
-
-            <div class="service-info">
-                <h3>SIMONIK</h3>
-                <p>Sistem Monitoring Kinerja BPS Nganjuk</p>
-                <a href="https://drive.google.com/drive/folders/1fsXulBCE2eUAGE-OHTx63_E1hZnRUoUf" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- /Manajemen Data & Statistik -->
-
-
-<!-- Dokumentasi & Arsip -->
-<section class="service-section">
-
-    <div class="section-heading">
-        <div>
-            <h2>Dokumentasi & Arsip</h2>
-        </div>
-
-        <span class="total-service">06 Layanan</span>
-    </div>
-
-    <div class="service-grid">
-
-        <!-- CARD 1 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/K A K.png" alt="MITRA">
-            </div>
-
-            <div class="service-info">
-                <h3>KAK</h3>
-                <p>Storage Data KAK</p>
-                <a href="https://drive.google.com/drive/folders/1KAd7nKEmFXqcYMvY68SxoF1lnfAxy9li" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 2 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/PERMINDOK.png" alt="CHAMPION">
-            </div>
-
-            <div class="service-info">
-                <h3>PERMINDOK</h3>
-                <p>Storage Permintaan Dokumen</p>
-                <a href="https://drive.google.com/drive/folders/1XYoNhdGfMBaXrut54Yji0oZcwDTqMw3A" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 3 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/SERTIFIKAT.png" alt="ASN Lapor">
-            </div>
-
-            <div class="service-info">
-                <h3>SERTIFIKAT</h3>
-                <p>Storage Sertifikat</p>
-                <a href="https://drive.google.com/drive/folders/1fu-vKIJWw0QkpVNWfZR4MEoRYKvEPpgo" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 4 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/RAKORDA.png" alt="APEL">
-            </div>
-
-            <div class="service-info">
-                <h3>RAKORDA</h3>
-                <p>Materi Rakorda</p>
-                <a href="https://drive.google.com/drive/folders/1rBlh5UpuT-ZKE5fjQiM0r0gSKBGyTlq7" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 5 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/PERKA.png" alt="BPS Nganjuk Peduli">
-            </div>
-
-            <div class="service-info">
-                <h3>PERKA</h3>
-                <p>Storage Peraturan Kepala BPS</p>
-                <a href="https://drive.google.com/drive/folders/1K6wQ-DeHCjkmYpt18VIGWruCLSX1GTHL" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 6 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/FOTO-FOTO KEGIATAN.png" alt="Meeting Docs">
-            </div>
-
-            <div class="service-info">
-                <h3>FOTO - FOTO KEGIATAN </h3>
-                <p>Storage Foto Semua Kegiatan</p>
-                <a href="https://drive.google.com/drive/folders/1Sj4KY6LxQZy0pjE-93PYdqARQEocvagj" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- /Manajemen Data & Statistik -->
-
-
-<!-- Evaluasi & Monitoring -->
-<section class="service-section">
-
-    <div class="section-heading">
-        <div>
-            <h2>Evaluasi & Monitoring</h2>
-        </div>
-
-        <span class="total-service">04 Layanan</span>
-    </div>
-
-    <div class="service-grid">
-
-        <!-- CARD 1 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/Lembar Kerja Evaluasi.png" alt="MITRA">
-            </div>
-
-            <div class="service-info">
-                <h3>Lembar Kerja Evaluasi </h3>
-                <p>Perkembangan Zona Integritas BPS Nganjuk</p>
-                <a href="https://drive.google.com/drive/folders/1X2GGtstik6ZCsPfo394yHlq8Y3Vf-A5-" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 2 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/SAKIP.png" alt="CHAMPION">
-            </div>
-
-            <div class="service-info">
-                <h3>SAKIP</h3>
-                <p>Storgae Dokumen SAKIP</p>
-                <a href="https://drive.google.com/drive/folders/1AkZ1mFv3pOK9N4dQhtV1Qvcx4KOUaR2J" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 3 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/TEKNIS.png" alt="ASN Lapor">
-            </div>
-
-            <div class="service-info">
-                <h3>TEKNIS</h3>
-                <p>Storage Kegiatam Teknis BPS Nganjuk</p>
-                <a href="https://drive.google.com/drive/folders/1yRkA8vPlvQ3i3MiUOXYOp657jLw7rScL" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 4 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/FENOMENA.png" alt="APEL">
-            </div>
-
-            <div class="service-info">
-                <h3>FENOMENA</h3>
-                <p>Storage Fenomena di Nganjuk</p>
-                <a href="https://drive.google.com/drive/folders/178g7AR510TYafwREkyjyE-z7BspA-P5t" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-    </div>
-</section>
-<!-- /Evaluasi & Monitoring -->
-
-
 
 
   <!-- Scroll Top -->
@@ -698,6 +176,7 @@
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Main JS File -->
+  <script src="assets/js/search-index.js"></script>
   <script src="assets/js/main.js"></script>
 
 </body>

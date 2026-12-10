@@ -58,18 +58,18 @@
           <!-- <li><a href="#gallery">Gallery</a></li> -->
           <li class="dropdown" class="active"><a href="datastorage.html"><span>Data Storage System</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="#">Administrasi & Kepegawaian</a></li>
-              <li><a href="#">Manajemen Data & Statistik</a></li>
-              <li><a href="#">Dokumentasi & Arsip</a></li>
-              <li><a href="#">Evaluasi & Monitoring</a></li>
+              <li><a href="administrasi-kepegawaian.html">Administrasi & Kepegawaian</a></li>
+              <li><a href="manajemen-data-statistik.html">Manajemen Data & Statistik</a></li>
+              <li><a href="dokumentasi-arsip.html">Dokumentasi & Arsip</a></li>
+              <li><a href="evaluasi-monitoring.html">Evaluasi & Monitoring</a></li>
             </ul>
           </li>
           <li class="dropdown"><a href="officialwebsite.html"><span>Official Website</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="#">Platform Utama</a></li>
-              <li><a href="#">Sistem Keuangan</a></li>
-              <li><a href="#">Sistem Informasi</a></li>
-              <li><a href="#">Data & Rekaman</a></li>
+              <li><a href="platform-utama.html">Platform Utama</a></li>
+              <li><a href="sistem-keuangan.html">Sistem Keuangan</a></li>
+              <li><a href="sistem-informasi.html">Sistem Informasi</a></li>
+              <li><a href="data-rekaman.html">Data & Rekaman</a></li>
             </ul>
           </li>
           <li class="dropdown"><a href="monitoringtim.html"><span>Monitoring Tim Kerja</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
@@ -84,12 +84,15 @@
               <li><a href="https://s.id/rbzi-3518">Sakip, ZI, dan EPSS</a></li>
             </ul>
           </li>
-          <li><a href="#contact">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <a class="btn-getstarted" href="index.html#book-a-table">Book a Table</a>
+      <form class="header-search" id="headerSearch" role="search" action="#" autocomplete="off">
+        <input type="search" id="headerSearchInput" class="header-search-input" placeholder="Cari layanan..." aria-label="Cari layanan" aria-controls="headerSearchResults" aria-expanded="false" autocomplete="off">
+        <button type="submit" class="header-search-btn" aria-label="Cari"><i class="bi bi-search" aria-hidden="true"></i></button>
+        <ul class="header-search-results" id="headerSearchResults" role="listbox" hidden></ul>
+      </form>
 
     </div>
   </header>
@@ -111,57 +114,41 @@
 
       <!-- Box 1 -->
     <div class="col-lg-3 col-md-6">
-        <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+        <div class="icon-box portal-card d-flex flex-column justify-content-center align-items-center">
             <i class="bi bi-clipboard-data"></i>
             <h4>Platform Utama</h4>
 
-            <a href="https://drive.google.com/drive/folders/1VdwITICUp-mPm12sZ76Lzkrydg5S_cnj"
-                class="btn-buka"
-                target="_blank"
-                rel="noopener noreferrer">Buka
-            </a>
+            <a href="platform-utama.html" class="btn-buka" aria-label="Buka Platform Utama">Buka</a>
         </div>
     </div>
 
       <!-- Box 2 -->
       <div class="col-lg-3 col-md-6">
-        <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+        <div class="icon-box portal-card d-flex flex-column justify-content-center align-items-center">
           <i class="bi bi-database"></i>
           <h4>Sistem Keuangan</h4>
 
-            <a href="https://drive.google.com/drive/folders/1RTHBLEjIy4WMycXUIRn5wofRsCKaGVLy"
-                class="btn-buka"
-                target="_blank"
-                rel="noopener noreferrer">Buka
-            </a>
+            <a href="sistem-keuangan.html" class="btn-buka" aria-label="Buka Sistem Keuangan">Buka</a>
         </div>
       </div>
 
       <!-- Box 3 -->
       <div class="col-lg-3 col-md-6">
-        <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+        <div class="icon-box portal-card d-flex flex-column justify-content-center align-items-center">
           <i class="bi bi-bar-chart"></i>
           <h4>Sistem Informasi</h4>
 
-            <a href="https://drive.google.com/drive/folders/1yj2sfVwrpFuPIwjWIQ1tcbN-52R0iL4q"
-                class="btn-buka"
-                target="_blank"
-                rel="noopener noreferrer">Buka
-            </a>
+            <a href="sistem-informasi.html" class="btn-buka" aria-label="Buka Sistem Informasi">Buka</a>
         </div>
       </div>
 
       <!-- Box 4 -->
       <div class="col-lg-3 col-md-6">
-        <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+        <div class="icon-box portal-card d-flex flex-column justify-content-center align-items-center">
           <i class="bi bi-graph-up-arrow"></i>
           <h4>Data dan Rekaman</h4>
 
-            <a href="https://drive.google.com/drive/folders/1zDyPGxfmpx_lndMo84GEqHyMOB-IodCj"
-                class="btn-buka"
-                target="_blank"
-                rel="noopener noreferrer">Buka
-            </a>
+            <a href="data-rekaman.html" class="btn-buka" aria-label="Buka Data dan Rekaman">Buka</a>
         </div>
       </div>
 
@@ -171,369 +158,6 @@
 
 </section>
 <!-- /OFFICIAL WEBSITE -->
-
-<!-- Platform Utama -->
-<section class="service-section">
-
-    <div class="section-heading">
-        <div>
-            <h2>Platform Utama</h2>
-        </div>
-
-        <span class="total-service">05 Layanan</span>
-    </div>
-
-    <div class="service-grid">
-
-        <!-- CARD 1 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/WEBSITE.png" alt="MITRA">
-            </div>
-
-            <div class="service-info">
-                <h3>WEBSITE</h3>
-                <p>Website Resmi BPS Kab. Nganjuk</p>
-                <a href="https://nganjukkab.bps.go.id/id" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 2 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/Dashboard FKP.png" alt="CHAMPION">
-            </div>
-
-            <div class="service-info">
-                <h3>Dashboard FKP</h3>
-                <p>Monitoring Kegiatan FKP BPS Nganjuk</p>
-                <a href="https://bpsnganjuk.com/dashboard_fkp/" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 3 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/Dashboard ST2023.png" alt="ASN Lapor">
-            </div>
-
-            <div class="service-info">
-                <h3>Dashboard ST2023</h3>
-                <p>Monitoring Kegiatan ST2023 BPS Nganjuk</p>
-                <a href="https://bpsnganjuk.com/dashboard_st2023/" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 4 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/Pojok Statistik.png" alt="APEL">
-            </div>
-
-            <div class="service-info">
-                <h3>Pojok Statistik</h3>
-                <p>Pojok Statistik BPS Nganjuk</p>
-                <a href="https://sites.google.com/view/potik-kabupaten-nganjuk/halaman-muka" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 5 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/Dashboard SE2026.png" alt="BPS Nganjuk Peduli">
-            </div>
-
-            <div class="service-info">
-                <h3>Dasboard SE2026</h3>
-                <p>Dashboard Sensus Ekonomi 2026</p>
-                <a href="https://bpsnganjuk.com/#/se2026" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- /Platform Utama -->
-
-
-<!-- Sistem Keuangan -->
-<section class="service-section">
-
-    <div class="section-heading">
-        <div>
-            <h2>Sistem Keuangan</h2>
-        </div>
-
-        <span class="total-service">04 Layanan</span>
-    </div>
-
-    <div class="service-grid">
-
-        <!-- CARD 1 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/SAKTI.png" alt="MITRA">
-            </div>
-
-            <div class="service-info">
-                <h3>SAKTI</h3>
-                <p>Link ke Aplikasi SAKTI</p>
-                <a href="https://sakti.kemenkeu.go.id/" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 2 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/SMART.png" alt="CHAMPION">
-            </div>
-
-            <div class="service-info">
-                <h3>SMART</h3>
-                <p>Link ke Aplikasi SMART</p>
-                <a href="https://smart.kemenkeu.go.id/" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 3 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/OM-SPAN.png" alt="ASN Lapor">
-            </div>
-
-            <div class="service-info">
-                <h3>OM-SPAN</h3>
-                <p>Link ke Aplikasi OM-SPAN</p>
-                <a href="https://spanint.kemenkeu.go.id/spanint/latest/app/" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 4 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/TUKIN.png" alt="APEL">
-            </div>
-
-            <div class="service-info">
-                <h3>TUKIN</h3>
-                <p>Link ke Aplikasi TUKIN</p>
-                <a href="https://tkonline.bps.go.id/" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- /Sistem Keuangan-->
-
-
-<!-- Sistem Informasi -->
-<section class="service-section">
-
-    <div class="section-heading">
-        <div>
-            <h2>Sistem Informasi</h2>
-        </div>
-
-        <span class="total-service">05 Layanan</span>
-    </div>
-
-    <div class="service-grid">
-
-        <!-- CARD 1 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/EMAIL.png" alt="MITRA">
-            </div>
-
-            <div class="service-info">
-                <h3>Email</h3>
-                <p>Email Resmi BPS Nganjuk</p>
-                <a href="https://accounts.bps.go.id/realms/pegawai/protocol/openid-connect/auth?client_id=03320-mailsso-7r1&redirect_uri=https%3A%2F%2Fmail.bps.go.id%2Fcallback&response_type=code&scope=openid+profile+email&state=tVOz2zysLvCdvlVx4YuySQ%3D%3D" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 2 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/SIMPEG.png" alt="CHAMPION">
-            </div>
-
-            <div class="service-info">
-                <h3>SIMPEG</h3>
-                <p>Website Sistem Informasi Pegawai Resmi BPS</p>
-                <a href="https://simpeg.bps.go.id/" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 3 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/ROMANTIK.png" alt="ASN Lapor">
-            </div>
-
-            <div class="service-info">
-                <h3>ROMANTIK</h3>
-                <p>Rekomendasi Kegiatan Statistik Online</p>
-                <a href="https://romantik.bps.go.id/cgi-sys/suspendedpage.cgi" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 4 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/WEB ENTRY.png" alt="APEL">
-            </div>
-
-            <div class="service-info">
-                <h3>WEB ENTRY</h3>
-                <p>Website Sistem Pengolahan Online BPS</p>
-                <a href="https://internal.bps.go.id/" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 5 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/WEB MONITORING.png" alt="APEL">
-            </div>
-
-            <div class="service-info">
-                <h3>WEB MONITORING</h3>
-                <p>Website Monitoring Resmi BPS </p>
-                <a href="https://internal.bps.go.id/" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-    </div>
-</section>
-<!-- /Sistem Informasi -->
-
-<!-- Data & Rekaman-->
-<section class="service-section">
-
-    <div class="section-heading">
-        <div>
-            <h2>Data & Rekaman</h2>
-        </div>
-
-        <span class="total-service">02 Layanan</span>
-    </div>
-
-    <div class="service-grid">
-
-        <!-- CARD 1 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/FRA.png" alt="MITRA">
-            </div>
-
-            <div class="service-info">
-                <h3>FRA</h3>
-                <p>Storage Data FRA</p>
-                <a href="https://drive.google.com/drive/folders/19BfOBkgzjPGnD9F5tQvRP9llBDPbbvpq" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- CARD 2 -->
-        <div class="service-card">
-            <div class="service-image">
-                <img src="assets/img/SAKIP.png" alt="CHAMPION">
-            </div>
-
-            <div class="service-info">
-                <h3>SAKIP</h3>
-                <p>Link ke Aplikasi SAKIP</p>
-                <a href="https://esr.menpan.go.id/" class="service-link"
-                  class="btn-buka"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                    Kunjungi Layanan <span>↗</span>
-                </a>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- /Sistem Keuangan-->
-
-
 
 
   <!-- Scroll Top -->
@@ -551,6 +175,7 @@
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Main JS File -->
+  <script src="assets/js/search-index.js"></script>
   <script src="assets/js/main.js"></script>
 
 </body>
