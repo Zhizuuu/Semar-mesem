@@ -807,8 +807,13 @@ section,
 
 .hero h1 {
   margin: 0;
-  font-size: 64px;
-  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  font-size: 58px;
+  font-weight: 800;
+  white-space: nowrap;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  color: var(--heading-color);
 }
 
 .hero p {
@@ -934,6 +939,20 @@ section,
   top: calc(50% - 47px);
 }
 
+/* About Section Title */
+#about .section-title p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #29231f;
+}
+
+#about .section-title .description-title {
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
 /*--------------------------------------------------------------
 # Why Us Section
 --------------------------------------------------------------*/
@@ -1050,6 +1069,24 @@ body {
 .service-section {
     width: 100%;
     padding: 30px;
+}
+/* Mengurangi jarak section About */
+#about {
+    padding-top: 40px;
+    padding-bottom: 10px;
+    margin-bottom: 0;
+}
+
+/* Mengatur posisi judul About */
+#about .section-title {
+    padding-bottom: 10px;
+    margin-bottom: 0;
+}
+
+/* Mengurangi jarak section Events dari About */
+#events {
+    padding-top: 0;
+    margin-top: 0;
 }
 
 /* HEADING */
@@ -1518,8 +1555,15 @@ body {
 
 .events .event-item .description {
   margin-bottom: 0;
-  color: rgba(255, 255, 255, 0.8);
+  color: #ffffff;
   position: relative;
+  font-size: 22px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  letter-spacing: 0.3px;
+  padding: 0 10px;
 }
 
 .events .swiper-wrapper {
@@ -1789,9 +1833,9 @@ body {
 /*--------------------------------------------------------------
 # Starter Section Section
 --------------------------------------------------------------*/
-.starter-section {
+/* .starter-section { */
   /* Add your styles here */
-}
+/* } */
 
 /*==============================================================
   TEMA NUSANTARA - Emas & Coklat Sogan (gelap + terang)
