@@ -1,0 +1,2685 @@
+/**
+* Template Name: Yummy
+* Template URL: https://bootstrapmade.com/yummy-bootstrap-restaurant-website-template/
+* Updated: Aug 07 2024 with Bootstrap v5.3.3
+* Author: BootstrapMade.com
+* License: https://bootstrapmade.com/license/
+*/
+
+/*--------------------------------------------------------------
+# Font & Color Variables
+# Help: https://bootstrapmade.com/color-system/
+--------------------------------------------------------------*/
+/* Fonts */
+:root {
+  --default-font: "Roboto",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --heading-font: "Amatic SC",  sans-serif;
+  --nav-font: "Inter",  sans-serif;
+}
+
+/* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
+:root { 
+  --background-color: #ffffff; /* Background color for the entire website, including individual sections */
+  --default-color: #212529; /* Default color used for the majority of the text content across the entire website */
+  --heading-color: #37373f; /* Color for headings, subheadings and title throughout the website */
+  --accent-color: #ce1212; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
+  --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+}
+
+/* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
+:root {
+  --nav-color: #7f7f90;  /* The default color of the main navmenu links */
+  --nav-hover-color: #ce1212; /* Applied to main navmenu links when they are hovered over or active */
+  --nav-mobile-background-color: #ffffff; /* Used as the background color for mobile navigation menu */
+  --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
+  --nav-dropdown-color: #7f7f90; /* Used for navigation links of the dropdown items in the navigation menu. */
+  --nav-dropdown-hover-color: #ce1212; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+}
+
+/* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
+
+.light-background {
+  --background-color: #f2f2f2;
+  --surface-color: #ffffff;
+}
+
+.dark-background {
+  --background-color: #1f1f24;
+  --default-color: #ffffff;
+  --heading-color: #ffffff;
+  --surface-color: #37373f;
+  --contrast-color: #ffffff;
+}
+
+/* Smooth scroll */
+:root {
+  scroll-behavior: smooth;
+}
+
+/*--------------------------------------------------------------
+# General Styling & Shared Classes
+--------------------------------------------------------------*/
+body {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  font-family: var(--default-font);
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: color-mix(in srgb, var(--accent-color), transparent 25%);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--heading-color);
+  font-family: var(--heading-font);
+}
+
+/* Pulsating Play Button
+------------------------------*/
+.pulsating-play-btn {
+  width: 94px;
+  height: 94px;
+  background: radial-gradient(var(--accent-color) 50%, color-mix(in srgb, var(--accent-color), transparent 75%) 52%);
+  border-radius: 50%;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.pulsating-play-btn:before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  animation-delay: 0s;
+  animation: pulsate-play-btn 2s;
+  animation-direction: forwards;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps;
+  opacity: 1;
+  border-radius: 50%;
+  border: 5px solid color-mix(in srgb, var(--accent-color), transparent 30%);
+  top: -15%;
+  left: -15%;
+  background: rgba(198, 16, 0, 0);
+}
+
+.pulsating-play-btn:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-40%) translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 15px solid #fff;
+  z-index: 100;
+  transition: all 400ms cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}
+
+.pulsating-play-btn:hover:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-40%) translateY(-50%);
+  width: 0;
+  height: 0;
+  border: none;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 15px solid #fff;
+  z-index: 200;
+  animation: none;
+  border-radius: 0;
+}
+
+.pulsating-play-btn:hover:after {
+  border-left: 15px solid var(--accent-color);
+  transform: scale(20);
+}
+
+@keyframes pulsate-play-btn {
+  0% {
+    transform: scale(0.6, 0.6);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1, 1);
+    opacity: 0;
+  }
+}
+
+/* PHP Email Form Messages
+------------------------------*/
+.php-email-form .error-message {
+  display: none;
+  background: #df1529;
+  color: #ffffff;
+  text-align: left;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.php-email-form .sent-message {
+  display: none;
+  color: #ffffff;
+  background: #059652;
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.php-email-form .loading {
+  display: none;
+  background: var(--surface-color);
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 24px;
+}
+
+.php-email-form .loading:before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  margin: 0 10px -6px 0;
+  border: 3px solid var(--accent-color);
+  border-top-color: var(--surface-color);
+  animation: php-email-form-loading 1s linear infinite;
+}
+
+@keyframes php-email-form-loading {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Header
+--------------------------------------------------------------*/
+.header {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  padding: 20px 0;
+  transition: all 0.5s;
+  z-index: 997;
+}
+
+.header .logo {
+  line-height: 1;
+}
+
+.header .logo img {
+  max-height: 36px;
+  margin-right: 8px;
+}
+
+.header .logo h1 {
+  font-size: 30px;
+  margin: 0;
+  font-weight: 700;
+  color: var(--heading-color);
+  font-family: var(--default-font);
+}
+
+.header .logo span {
+  color: var(--accent-color);
+  font-size: 36px;
+}
+
+.header .btn-getstarted,
+.header .btn-getstarted:focus {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  font-size: 14px;
+  padding: 8px 26px;
+  margin: 0;
+  border-radius: 50px;
+  transition: 0.3s;
+}
+
+.header .btn-getstarted:hover,
+.header .btn-getstarted:focus:hover {
+  color: var(--contrast-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 15%);
+}
+
+@media (max-width: 1200px) {
+  .header .logo {
+    order: 1;
+  }
+
+  .header .btn-getstarted {
+    order: 2;
+    margin: 0 15px 0 0;
+    padding: 6px 20px;
+  }
+
+  .header .navmenu {
+    order: 3;
+  }
+}
+
+.scrolled .header {
+  box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+}
+
+/*--------------------------------------------------------------
+# Navigation Menu
+--------------------------------------------------------------*/
+/* Desktop Navigation */
+@media (min-width: 1200px) {
+  .navmenu {
+    padding: 0;
+  }
+
+  .navmenu ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    align-items: center;
+  }
+
+  .navmenu li {
+    position: relative;
+  }
+
+  .navmenu>ul>li {
+    white-space: nowrap;
+    padding: 15px 14px;
+  }
+
+  .navmenu>ul>li:last-child {
+    padding-right: 0;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: var(--nav-color);
+    font-size: 15px;
+    padding: 0 2px;
+    font-family: var(--nav-font);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+    position: relative;
+  }
+
+  .navmenu a i,
+  .navmenu a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+    transition: 0.3s;
+  }
+
+  .navmenu>ul>li>a:before {
+    content: "";
+    position: absolute;
+    height: 2px;
+    bottom: -6px;
+    left: 0;
+    background-color: var(--nav-hover-color);
+    visibility: hidden;
+    width: 0px;
+    transition: all 0.3s ease-in-out 0s;
+  }
+
+  .navmenu a:hover:before,
+  .navmenu li:hover>a:before,
+  .navmenu .active:before {
+    visibility: visible;
+    width: 100%;
+  }
+
+  .navmenu li:hover>a,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: color-mix(in srgb, var(--nav-color) 80%, black 50%);
+  }
+
+  .navmenu .dropdown ul {
+    margin: 0;
+    padding: 10px 0;
+    background: var(--nav-dropdown-background-color);
+    display: block;
+    position: absolute;
+    visibility: hidden;
+    left: 14px;
+    top: 130%;
+    opacity: 0;
+    transition: 0.3s;
+    border-radius: 4px;
+    z-index: 99;
+    box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .navmenu .dropdown ul li {
+    min-width: 200px;
+  }
+
+  .navmenu .dropdown ul a {
+    padding: 10px 20px;
+    font-size: 15px;
+    text-transform: none;
+    color: var(--nav-dropdown-color);
+  }
+
+  .navmenu .dropdown ul a i {
+    font-size: 12px;
+  }
+
+  .navmenu .dropdown ul a:hover,
+  .navmenu .dropdown ul .active:hover,
+  .navmenu .dropdown ul li:hover>a {
+    color: var(--nav-dropdown-hover-color);
+  }
+
+  .navmenu .dropdown:hover>ul {
+    opacity: 1;
+    top: 100%;
+    visibility: visible;
+  }
+
+  .navmenu .dropdown .dropdown ul {
+    top: 0;
+    left: -90%;
+    visibility: hidden;
+  }
+
+  .navmenu .dropdown .dropdown:hover>ul {
+    opacity: 1;
+    top: 0;
+    left: -100%;
+    visibility: visible;
+  }
+}
+
+/* Mobile Navigation */
+@media (max-width: 1199px) {
+  .mobile-nav-toggle {
+    color: var(--nav-color);
+    font-size: 28px;
+    line-height: 0;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .navmenu {
+    padding: 0;
+    z-index: 9997;
+  }
+
+  .navmenu ul {
+    display: none;
+    list-style: none;
+    position: absolute;
+    inset: 60px 20px 20px 20px;
+    padding: 10px 0;
+    margin: 0;
+    border-radius: 6px;
+    background-color: var(--nav-mobile-background-color);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    box-shadow: none;
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 9998;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: var(--nav-dropdown-color);
+    padding: 10px 20px;
+    font-family: var(--nav-font);
+    font-size: 17px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+  }
+
+  .navmenu a i,
+  .navmenu a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.3s;
+    background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+  }
+
+  .navmenu a i:hover,
+  .navmenu a:focus i:hover {
+    background-color: var(--accent-color);
+    color: var(--contrast-color);
+  }
+
+  .navmenu a:hover,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--nav-dropdown-hover-color);
+  }
+
+  .navmenu .active i,
+  .navmenu .active:focus i {
+    background-color: var(--accent-color);
+    color: var(--contrast-color);
+    transform: rotate(180deg);
+  }
+
+  .navmenu .dropdown ul {
+    position: static;
+    display: none;
+    z-index: 99;
+    padding: 10px 0;
+    margin: 10px 20px;
+    background-color: var(--nav-dropdown-background-color);
+    transition: all 0.5s ease-in-out;
+  }
+
+  .navmenu .dropdown ul ul {
+    background-color: rgba(33, 37, 41, 0.1);
+  }
+
+  .navmenu .dropdown>.dropdown-active {
+    display: block;
+    background-color: rgba(33, 37, 41, 0.03);
+  }
+
+  .mobile-nav-active {
+    overflow: hidden;
+  }
+
+  .mobile-nav-active .mobile-nav-toggle {
+    color: #fff;
+    position: absolute;
+    font-size: 32px;
+    top: 15px;
+    right: 15px;
+    margin-right: 0;
+    z-index: 9999;
+  }
+
+  .mobile-nav-active .navmenu {
+    position: fixed;
+    overflow: hidden;
+    inset: 0;
+    background: rgba(33, 37, 41, 0.8);
+    transition: 0.3s;
+  }
+
+  .mobile-nav-active .navmenu>ul {
+    display: block;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Footer
+--------------------------------------------------------------*/
+.footer {
+  --heading-font: var(--default-font);
+  color: var(--default-color);
+  background-color: var(--background-color);
+  font-size: 14px;
+  padding: 40px 0;
+  position: relative;
+}
+
+.footer .icon {
+  color: var(--accent-color);
+  margin-right: 15px;
+  font-size: 24px;
+  line-height: 0;
+}
+
+.footer h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.footer .address p {
+  margin-bottom: 0px;
+}
+
+.footer .social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 50%);
+  font-size: 16px;
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.footer .social-links a:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.footer .copyright {
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+.footer .copyright p {
+  margin-bottom: 0;
+}
+
+.footer .credits {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+/*--------------------------------------------------------------
+# Preloader
+--------------------------------------------------------------*/
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background-color: var(--background-color);
+  transition: all 0.6s ease-out;
+  width: 100%;
+  height: 100vh;
+}
+
+#preloader:before,
+#preloader:after {
+  content: "";
+  position: absolute;
+  border: 4px solid var(--accent-color);
+  border-radius: 50%;
+  animation: animate-preloader 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+#preloader:after {
+  animation-delay: -0.5s;
+}
+
+@keyframes animate-preloader {
+  0% {
+    width: 10px;
+    height: 10px;
+    top: calc(50% - 5px);
+    left: calc(50% - 5px);
+    opacity: 1;
+  }
+
+  100% {
+    width: 72px;
+    height: 72px;
+    top: calc(50% - 36px);
+    left: calc(50% - 36px);
+    opacity: 0;
+  }
+}
+
+/*--------------------------------------------------------------
+# Scroll Top Button
+--------------------------------------------------------------*/
+.scroll-top {
+  position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  right: 15px;
+  bottom: -15px;
+  z-index: 99999;
+  background-color: var(--accent-color);
+  width: 44px;
+  height: 44px;
+  border-radius: 50px;
+  transition: all 0.4s;
+}
+
+.scroll-top i {
+  font-size: 24px;
+  color: var(--contrast-color);
+  line-height: 0;
+}
+
+.scroll-top:hover {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 20%);
+  color: var(--contrast-color);
+}
+
+.scroll-top.active {
+  visibility: visible;
+  opacity: 1;
+  bottom: 15px;
+}
+
+/*--------------------------------------------------------------
+# Disable aos animation delay on mobile devices
+--------------------------------------------------------------*/
+@media screen and (max-width: 768px) {
+  [data-aos-delay] {
+    transition-delay: 0 !important;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Page Titles & Breadcrumbs
+--------------------------------------------------------------*/
+.page-title {
+  --background-color: color-mix(in srgb, var(--default-color), transparent 96%);
+  color: var(--default-color);
+  background-color: var(--background-color);
+  padding: 120px 0;
+  text-align: center;
+  position: relative;
+}
+
+.page-title h1 {
+  font-size: 42px;
+  font-weight: 400;
+  margin-bottom: 10px;
+  font-family: var(--default-font);
+}
+
+.page-title .breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.page-title .breadcrumbs ol li+li {
+  padding-left: 10px;
+}
+
+.page-title .breadcrumbs ol li+li::before {
+  content: "/";
+  display: inline-block;
+  padding-right: 10px;
+  color: color-mix(in srgb, var(--default-color), transparent 70%);
+}
+
+/*--------------------------------------------------------------
+# Global Sections
+--------------------------------------------------------------*/
+section,
+.section {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  padding: 60px 0;
+  scroll-margin-top: 92px;
+  overflow: clip;
+}
+
+@media (max-width: 1199px) {
+
+  section,
+  .section {
+    scroll-margin-top: 56px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Section Titles
+--------------------------------------------------------------*/
+.section-title {
+  text-align: center;
+  padding-bottom: 60px;
+  position: relative;
+}
+
+.section-title h2 {
+  font-size: 13px;
+  letter-spacing: 1px;
+  font-weight: 400;
+  padding: 0;
+  margin: 0;
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+  display: inline-block;
+  text-transform: uppercase;
+  font-family: var(--default-font);
+}
+
+.section-title p {
+  color: var(--heading-color);
+  margin: 10px 0 0 0;
+  font-size: 48px;
+  font-weight: 500;
+  font-family: var(--heading-font);
+}
+
+.section-title p .description-title {
+  color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Hero Section
+--------------------------------------------------------------*/
+.hero {
+  width: 100%;
+  min-height: 60vh;
+  position: relative;
+  padding: 60px 0;
+  display: flex;
+  align-items: center;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 58px;
+  font-weight: 800;
+  white-space: nowrap;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  color: var(--heading-color);
+}
+
+.hero p {
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  margin: 5px 0 30px 0;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.hero .btn-get-started {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 1px;
+  display: inline-block;
+  padding: 10px 28px 12px 28px;
+  border-radius: 50px;
+  transition: 0.5s;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+}
+
+.hero .btn-get-started:hover {
+  color: var(--contrast-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 15%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+}
+
+.hero .btn-watch-video {
+  font-size: 16px;
+  transition: 0.5s;
+  margin-left: 25px;
+  color: var(--default-color);
+  font-weight: 500;
+}
+
+.hero .btn-watch-video i {
+  color: var(--accent-color);
+  font-size: 32px;
+  transition: 0.3s;
+  line-height: 0;
+  margin-right: 8px;
+}
+
+.hero .btn-watch-video:hover {
+  color: var(--accent-color);
+}
+
+.hero .btn-watch-video:hover i {
+  color: color-mix(in srgb, var(--accent-color), transparent 15%);
+}
+
+.hero .animated {
+  animation: up-down 2s ease-in-out infinite alternate-reverse both;
+}
+
+@media (max-width: 640px) {
+  .hero h1 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .hero p {
+    font-size: 18px;
+    line-height: 24px;
+    margin-bottom: 30px;
+  }
+
+  .hero .btn-get-started,
+  .hero .btn-watch-video {
+    font-size: 13px;
+  }
+}
+
+@keyframes up-down {
+  0% {
+    transform: translateY(10px);
+  }
+
+  100% {
+    transform: translateY(-10px);
+  }
+}
+
+/*--------------------------------------------------------------
+# About Section
+--------------------------------------------------------------*/
+.about h3 {
+  font-weight: 700;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.about .fst-italic {
+  color: color-mix(in srgb, var(--default-color), var(--contrast-color) 50%);
+}
+
+.about .content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about .content ul li {
+  padding: 0 0 10px 30px;
+  position: relative;
+}
+
+.about .content ul i {
+  position: absolute;
+  font-size: 20px;
+  left: 0;
+  top: -3px;
+  color: var(--accent-color);
+}
+
+.about .content p:last-child {
+  margin-bottom: 0;
+}
+
+.about .pulsating-play-btn {
+  position: absolute;
+  left: calc(50% - 47px);
+  top: calc(50% - 47px);
+}
+
+/* About Section Title */
+#about .section-title p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #29231f;
+}
+
+#about .section-title .description-title {
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Why Us Section
+--------------------------------------------------------------*/
+.why-us .icon-box .btn-buka {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ce1010;
+  color: #fff;
+  width: 145px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 10px;
+  align-self: center;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.why-us .why-box {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  padding: 30px;
+}
+
+.why-us .why-box h3 {
+  color: var(--contrast-color);
+  font-family: var(--default-font);
+  font-weight: 700;
+  font-size: 34px;
+  margin-bottom: 30px;
+}
+
+.why-us .why-box p {
+  margin-bottom: 30px;
+}
+
+.why-us .why-box .more-btn {
+  display: inline-block;
+  background: color-mix(in srgb, var(--contrast-color), transparent 85%);
+  padding: 8px 40px 10px 40px;
+  color: var(--contrast-color);
+  transition: all ease-in-out 0.4s;
+  border-radius: 50px;
+}
+
+.why-us .why-box .more-btn i {
+  font-size: 14px;
+}
+
+.why-us .why-box .more-btn:hover {
+  color: var(--accent-color);
+  background: var(--surface-color);
+}
+
+.why-us .icon-box {
+  background-color: var(--surface-color);
+  text-align: center;
+  padding: 40px 30px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+.why-us .icon-box i {
+  color: var(--accent-color);
+  font-size: 32px;
+  margin-bottom: 30px;
+  background: color-mix(in srgb, var(--accent-color), transparent 95%);
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  transition: 0.3s;
+}
+
+.why-us .icon-box h4 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 30px 0;
+  font-family: var(--default-font);
+}
+
+.why-us .icon-box p {
+  font-size: 15px;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+.why-us .icon-box:hover i {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+}
+
+/* CARD */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #f8f9fb;
+    color: #242424;
+}
+
+/* SECTION */
+.service-section {
+    width: 100%;
+    padding: 30px;
+}
+/* Mengurangi jarak section About */
+#about {
+    padding-top: 40px;
+    padding-bottom: 10px;
+    margin-bottom: 0;
+}
+
+/* Mengatur posisi judul About */
+#about .section-title {
+    padding-bottom: 10px;
+    margin-bottom: 0;
+}
+
+/* Mengurangi jarak section Events dari About */
+#events {
+    padding-top: 0;
+    margin-top: 0;
+}
+
+/* HEADING */
+.section-heading {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 32px;
+    padding: 10px 0;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    color: #a71930;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: #292929;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #777;
+    line-height: 1.7;
+}
+
+/* BADGE 06 LAYANAN */
+.total-service {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 16px;
+    background: #fff1f2;
+    color: #a71930;
+    border-radius: 8px;
+}
+
+/* GRID */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* CARD */
+/* CARD */
+.service-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #ededed;
+    border-radius: 10px;
+    min-height: 145px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.service-card:hover {
+    border-color: #d9a1aa;
+    box-shadow: 0 8px 24px rgba(70, 20, 30, 0.07);
+    transform: translateY(-3px);
+    color: inherit;
+}
+
+/* IMAGE */
+.service-image {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #faf6f6;
+    border-radius: 9px;
+    padding: 9px;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* CONTENT */
+.service-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.service-info h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #292929;
+    margin-bottom: 7px;
+}
+
+.service-info p {
+    font-size: 12px;
+    color: #858585;
+    line-height: 1.6;
+    margin-bottom: 13px;
+}
+
+/*--------------------------------------------------------------
+# Stats Section
+--------------------------------------------------------------*/
+.stats {
+  position: relative;
+  padding: 120px 0;
+}
+
+.stats img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.stats:before {
+  content: "";
+  background: color-mix(in srgb, var(--background-color), transparent 40%);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.stats .container {
+  position: relative;
+  z-index: 3;
+}
+
+.stats .stats-item {
+  padding: 30px;
+  width: 100%;
+}
+
+.stats .stats-item span {
+  font-size: 48px;
+  display: block;
+  color: var(--default-color);
+  font-weight: 700;
+}
+
+.stats .stats-item p {
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+}
+
+/*--------------------------------------------------------------
+# Menu Section
+--------------------------------------------------------------*/
+.menu .nav-tabs {
+  border: 0;
+}
+
+.menu .nav-link {
+  background-color: var(--background-color);
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  margin: 0 15px;
+  padding: 10px 5px;
+  transition: 0.3s;
+  border-radius: 0;
+  cursor: pointer;
+  height: 100%;
+  border: 0;
+  border-bottom: 2px solid color-mix(in srgb, var(--default-color), transparent 80%);
+}
+
+@media (max-width: 575px) {
+  .menu .nav-link {
+    margin: 0 10px;
+    padding: 10px 0;
+  }
+}
+
+.menu .nav-link i {
+  padding-right: 15px;
+  font-size: 48px;
+}
+
+.menu .nav-link h4 {
+  font-size: 18px;
+  font-weight: 400;
+  margin: 0;
+  font-family: var(--default-font);
+}
+
+@media (max-width: 575px) {
+  .menu .nav-link h4 {
+    font-size: 16px;
+  }
+}
+
+.menu .nav-link:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.menu .nav-link.active {
+  background-color: var(--background-color);
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.menu .tab-content .tab-header {
+  padding: 30px 0;
+}
+
+.menu .tab-content .tab-header p {
+  font-size: 14px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  margin-bottom: 0;
+}
+
+.menu .tab-content .tab-header h3 {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.menu .tab-content .menu-item {
+  text-align-last: center;
+}
+
+.menu .tab-content .menu-item .menu-img {
+  padding: 0 60px;
+  margin-bottom: 15px;
+}
+
+.menu .tab-content .menu-item h4 {
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 5px;
+  font-family: var(--default-font);
+}
+
+.menu .tab-content .menu-item .ingredients {
+  font-family: var(--nav-font);
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+  margin-bottom: 5px;
+}
+
+.menu .tab-content .menu-item .price {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Testimonials Section
+--------------------------------------------------------------*/
+.testimonials .testimonials-carousel,
+.testimonials .testimonials-slider {
+  overflow: hidden;
+}
+
+.testimonials .testimonial-item .testimonial-content {
+  border-left: 3px solid var(--accent-color);
+  padding-left: 30px;
+}
+
+.testimonials .testimonial-item .testimonial-img {
+  border-radius: 50%;
+  border: 4px solid var(--background-color);
+  margin: 0 auto;
+}
+
+.testimonials .testimonial-item h3 {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 10px 0 5px 0;
+}
+
+.testimonials .testimonial-item h4 {
+  font-size: 14px;
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+  margin: 0 0 10px 0;
+}
+
+.testimonials .testimonial-item .stars i {
+  color: #ffc107;
+  margin: 0 1px;
+}
+
+.testimonials .testimonial-item .quote-icon-left,
+.testimonials .testimonial-item .quote-icon-right {
+  color: color-mix(in srgb, var(--accent-color), transparent 50%);
+  font-size: 26px;
+  line-height: 0;
+}
+
+.testimonials .testimonial-item .quote-icon-left {
+  display: inline-block;
+  left: -5px;
+  position: relative;
+}
+
+.testimonials .testimonial-item .quote-icon-right {
+  display: inline-block;
+  right: -5px;
+  position: relative;
+  top: 10px;
+  transform: scale(-1, -1);
+}
+
+.testimonials .testimonial-item p {
+  font-style: italic;
+}
+
+.testimonials .swiper-wrapper {
+  height: auto;
+}
+
+.testimonials .swiper-pagination {
+  margin-top: 30px;
+  position: relative;
+}
+
+.testimonials .swiper-pagination .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background-color: color-mix(in srgb, var(--default-color), transparent 85%);
+  opacity: 1;
+}
+
+.testimonials .swiper-pagination .swiper-pagination-bullet-active {
+  background-color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Events Section
+--------------------------------------------------------------*/
+.events .container-fluid {
+  padding: 0;
+}
+
+.events .event-item {
+  background-size: cover;
+  background-position: cente;
+  min-height: 600px;
+  padding: 30px;
+}
+
+@media (max-width: 575px) {
+  .events .event-item {
+    min-height: 500px;
+  }
+}
+
+.events .event-item:before {
+  content: "";
+  background: rgba(0, 0, 0, 0.6);
+  position: absolute;
+  inset: 0;
+}
+
+.events .event-item h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #ffffff;
+  position: relative;
+}
+
+.events .event-item .price {
+  color: #ffffff;
+  border-bottom: 2px solid var(--accent-color);
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.events .event-item .description {
+  margin-bottom: 0;
+  color: #ffffff;
+  position: relative;
+  font-size: 22px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  letter-spacing: 0.3px;
+  padding: 0 10px;
+}
+
+.events .swiper-wrapper {
+  height: auto;
+}
+
+.events .swiper-pagination {
+  margin-top: 20px;
+  position: relative;
+}
+
+.events .swiper-pagination .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background-color: color-mix(in srgb, var(--default-color), transparent 85%);
+  opacity: 1;
+}
+
+.events .swiper-pagination .swiper-pagination-bullet-active {
+  background-color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Chefs Section
+--------------------------------------------------------------*/
+.chefs .team-member {
+  background-color: var(--surface-color);
+  box-shadow: 0px 0 30px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  text-align: center;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.chefs .team-member .member-img {
+  position: relative;
+  overflow: hidden;
+}
+
+.chefs .team-member .member-img:after {
+  position: absolute;
+  content: "";
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 100%;
+  background-color: var(--surface-color);
+  -webkit-mask: url("../img/team-shape.svg") no-repeat center bottom;
+  mask: url("../img/team-shape.svg") no-repeat center bottom;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  z-index: 1;
+}
+
+.chefs .team-member .social {
+  position: absolute;
+  right: -100%;
+  top: 30px;
+  opacity: 0;
+  border-radius: 4px;
+  transition: 0.5s;
+  background: color-mix(in srgb, var(--background-color), transparent 60%);
+  z-index: 2;
+}
+
+.chefs .team-member .social a {
+  transition: color 0.3s;
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+  margin: 15px 12px;
+  display: block;
+  line-height: 0;
+  text-align: center;
+}
+
+.chefs .team-member .social a:hover {
+  color: var(--default-color);
+}
+
+.chefs .team-member .social i {
+  font-size: 18px;
+}
+
+.chefs .team-member .member-info {
+  padding: 10px 15px 20px 15px;
+}
+
+.chefs .team-member .member-info h4 {
+  font-weight: 700;
+  margin-bottom: 5px;
+  font-size: 20px;
+  font-family: var(--default-font);
+}
+
+.chefs .team-member .member-info span {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+}
+
+.chefs .team-member .member-info p {
+  font-style: italic;
+  font-size: 14px;
+  padding-top: 15px;
+  line-height: 26px;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+.chefs .team-member:hover {
+  transform: scale(1.08);
+  box-shadow: 0px 0 30px rgba(0, 0, 0, 0.1);
+}
+
+.chefs .team-member:hover .social {
+  right: 8px;
+  opacity: 1;
+}
+
+/*--------------------------------------------------------------
+# Gallery Section
+--------------------------------------------------------------*/
+.gallery {
+  overflow: hidden;
+}
+
+.gallery .swiper-wrapper {
+  height: auto;
+}
+
+.gallery .swiper-pagination {
+  margin-top: 20px;
+  position: relative;
+}
+
+.gallery .swiper-pagination .swiper-pagination-bullet {
+  background-color: color-mix(in srgb, var(--default-color), transparent 85%);
+  border: 0;
+  width: 12px;
+  height: 12px;
+  opacity: 1;
+}
+
+.gallery .swiper-pagination .swiper-pagination-bullet-active {
+  background-color: var(--accent-color);
+  opacity: 1;
+}
+
+.gallery .swiper-slide-active {
+  text-align: center;
+}
+
+@media (min-width: 992px) {
+  .gallery .swiper-wrapper {
+    padding: 40px 0;
+  }
+
+  .gallery .swiper-slide-active {
+    background: var(--background-color);
+    border: 6px solid var(--accent-color);
+    padding: 4px;
+    z-index: 1;
+    transform: scale(1.2);
+    transition: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# Contact Section
+--------------------------------------------------------------*/
+.contact .info-item {
+  background-color: var(--surface-color);
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+  padding: 20px 30px;
+}
+
+.contact .info-item .icon {
+  color: var(--contrast-color);
+  background-color: var(--accent-color);
+  width: 56px;
+  height: 56px;
+  font-size: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease-in-out;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+.contact .info-item h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 5px 0;
+  font-family: var(--default-font);
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+.contact .info-item p {
+  padding: 0;
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.contact .info-item .social-links a {
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  margin: 4px 6px 0 0;
+  transition: 0.3s;
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+}
+
+.contact .info-item .social-links a:hover {
+  color: var(--accent-color);
+}
+
+.contact .php-email-form {
+  background-color: var(--surface-color);
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  margin-top: 30px;
+}
+
+@media (max-width: 575px) {
+  .contact .php-email-form {
+    padding: 20px;
+  }
+}
+
+.contact .php-email-form input[type=text],
+.contact .php-email-form input[type=email],
+.contact .php-email-form textarea {
+  color: var(--default-color);
+  background-color: color-mix(in srgb, var(--surface-color), transparent 50%);
+  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
+  font-size: 14px;
+  padding: 10px 15px;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.contact .php-email-form input[type=text]:focus,
+.contact .php-email-form input[type=email]:focus,
+.contact .php-email-form textarea:focus {
+  border-color: var(--accent-color);
+}
+
+.contact .php-email-form input[type=text]::placeholder,
+.contact .php-email-form input[type=email]::placeholder,
+.contact .php-email-form textarea::placeholder {
+  color: color-mix(in srgb, var(--default-color), transparent 70%);
+}
+
+.contact .php-email-form button[type=submit] {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  border: 0;
+  padding: 10px 30px;
+  transition: 0.4s;
+  border-radius: 50px;
+}
+
+.contact .php-email-form button[type=submit]:hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 20%);
+}
+
+/*--------------------------------------------------------------
+# Starter Section Section
+--------------------------------------------------------------*/
+/* .starter-section { */
+  /* Add your styles here */
+/* } */
+
+/*==============================================================
+  TEMA NUSANTARA - Emas & Coklat Sogan (gelap + terang)
+  --------------------------------------------------------------
+  Semua aturan di ATAS garis ini adalah template asli (tidak
+  diubah). Blok di bawah ini hanya menimpa warna dan dekorasi,
+  jadi layout, font, dan HTML tetap sama.
+
+  Cara kerja mode:
+  - Tanpa pilihan tersimpan, tema mengikuti pengaturan perangkat
+    (prefers-color-scheme). Perangkat tanpa preferensi = gelap.
+  - Tombol di header (dibuat oleh main.js) menyimpan pilihan
+    pengunjung lewat atribut <html data-theme="light|dark">.
+  - Palet GELAP ada di :root (bagian 1a), palet TERANG di bagian 1b.
+    Untuk menyetel warna, ubah variabel di dua bagian itu.
+==============================================================*/
+
+/*--------------------------------------------------------------
+# 1a. Palet - bagian tetap + mode GELAP (bawaan)
+--------------------------------------------------------------*/
+:root {
+  /* Warna merek (sama di kedua mode) */
+  --sogan: #3B2A20;        /* coklat sogan */
+  --kayu: #7A5238;         /* coklat kayu */
+  --emas: #C79A3B;         /* emas antik: isi tombol, ikon */
+  --emas-grad: linear-gradient(180deg, #DDB662 0%, #BE9137 100%);
+  --emas-grad-hover: linear-gradient(180deg, #EBCC86 0%, #CDA13F 100%);
+  --contrast-color: #1B120D;  /* teks di atas emas */
+
+  /* Motif tertanam (SVG, tidak butuh file gambar) */
+  --batik-emas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80' fill='none' stroke='%23C79A3B' stroke-width='1' stroke-opacity='.11'%3E%3Cellipse cx='40' cy='20' rx='10' ry='20'/%3E%3Cellipse cx='40' cy='60' rx='10' ry='20'/%3E%3Cellipse cx='20' cy='40' rx='20' ry='10'/%3E%3Cellipse cx='60' cy='40' rx='20' ry='10'/%3E%3Ccircle cx='40' cy='40' r='2' fill='%23C79A3B' fill-opacity='.55' stroke='none'/%3E%3Cellipse cx='0' cy='-20' rx='10' ry='20'/%3E%3Cellipse cx='0' cy='20' rx='10' ry='20'/%3E%3Cellipse cx='-20' cy='0' rx='20' ry='10'/%3E%3Cellipse cx='20' cy='0' rx='20' ry='10'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23C79A3B' fill-opacity='.55' stroke='none'/%3E%3Cellipse cx='80' cy='-20' rx='10' ry='20'/%3E%3Cellipse cx='80' cy='20' rx='10' ry='20'/%3E%3Cellipse cx='60' cy='0' rx='20' ry='10'/%3E%3Cellipse cx='100' cy='0' rx='20' ry='10'/%3E%3Ccircle cx='80' cy='0' r='2' fill='%23C79A3B' fill-opacity='.55' stroke='none'/%3E%3Cellipse cx='0' cy='60' rx='10' ry='20'/%3E%3Cellipse cx='0' cy='100' rx='10' ry='20'/%3E%3Cellipse cx='-20' cy='80' rx='20' ry='10'/%3E%3Cellipse cx='20' cy='80' rx='20' ry='10'/%3E%3Ccircle cx='0' cy='80' r='2' fill='%23C79A3B' fill-opacity='.55' stroke='none'/%3E%3Cellipse cx='80' cy='60' rx='10' ry='20'/%3E%3Cellipse cx='80' cy='100' rx='10' ry='20'/%3E%3Cellipse cx='60' cy='80' rx='20' ry='10'/%3E%3Cellipse cx='100' cy='80' rx='20' ry='10'/%3E%3Ccircle cx='80' cy='80' r='2' fill='%23C79A3B' fill-opacity='.55' stroke='none'/%3E%3C/svg%3E");     /* kawung emas, untuk latar gelap */
+  --batik-kayu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80' fill='none' stroke='%237A5238' stroke-width='1' stroke-opacity='.14'%3E%3Cellipse cx='40' cy='20' rx='10' ry='20'/%3E%3Cellipse cx='40' cy='60' rx='10' ry='20'/%3E%3Cellipse cx='20' cy='40' rx='20' ry='10'/%3E%3Cellipse cx='60' cy='40' rx='20' ry='10'/%3E%3Ccircle cx='40' cy='40' r='2' fill='%237A5238' fill-opacity='.45' stroke='none'/%3E%3Cellipse cx='0' cy='-20' rx='10' ry='20'/%3E%3Cellipse cx='0' cy='20' rx='10' ry='20'/%3E%3Cellipse cx='-20' cy='0' rx='20' ry='10'/%3E%3Cellipse cx='20' cy='0' rx='20' ry='10'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%237A5238' fill-opacity='.45' stroke='none'/%3E%3Cellipse cx='80' cy='-20' rx='10' ry='20'/%3E%3Cellipse cx='80' cy='20' rx='10' ry='20'/%3E%3Cellipse cx='60' cy='0' rx='20' ry='10'/%3E%3Cellipse cx='100' cy='0' rx='20' ry='10'/%3E%3Ccircle cx='80' cy='0' r='2' fill='%237A5238' fill-opacity='.45' stroke='none'/%3E%3Cellipse cx='0' cy='60' rx='10' ry='20'/%3E%3Cellipse cx='0' cy='100' rx='10' ry='20'/%3E%3Cellipse cx='-20' cy='80' rx='20' ry='10'/%3E%3Cellipse cx='20' cy='80' rx='20' ry='10'/%3E%3Ccircle cx='0' cy='80' r='2' fill='%237A5238' fill-opacity='.45' stroke='none'/%3E%3Cellipse cx='80' cy='60' rx='10' ry='20'/%3E%3Cellipse cx='80' cy='100' rx='10' ry='20'/%3E%3Cellipse cx='60' cy='80' rx='20' ry='10'/%3E%3Cellipse cx='100' cy='80' rx='20' ry='10'/%3E%3Ccircle cx='80' cy='80' r='2' fill='%237A5238' fill-opacity='.45' stroke='none'/%3E%3C/svg%3E");     /* kawung coklat, untuk latar terang */
+  --tumpal-emas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9' viewBox='0 0 18 9'%3E%3Cpath fill-rule='evenodd' fill='%23C79A3B' fill-opacity='.8' d='M0 0H18L9 9Z M5.4 1H12.6L9 6.2Z'/%3E%3C/svg%3E");
+  --tumpal-tua: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9' viewBox='0 0 18 9'%3E%3Cpath fill-rule='evenodd' fill='%23A67C2A' fill-opacity='.9' d='M0 0H18L9 9Z M5.4 1H12.6L9 6.2Z'/%3E%3C/svg%3E");
+
+  /* Palet yang berubah antar mode - GELAP */
+  --skema: dark;
+  --bg-halaman: #1B120D;
+  --bg-seksi: #241810;       /* section .light-background */
+  --bg-kartu: #2E2018;
+  --bg-footer: #140D09;
+  --default-color: #E6D8BF;
+  --heading-color: #F4E8CE;
+  --teks-redup: rgba(230, 216, 191, 0.68);
+  --accent-color: var(--emas);
+  --emas-teks: #E2BE6F;      /* emas untuk teks/link kecil */
+  --emas-teks-hover: #F5DDA2;
+  --garis-emas: rgba(199, 154, 59, 0.22);
+  --garis-emas-kuat: rgba(199, 154, 59, 0.5);
+  --bayang: rgba(0, 0, 0, 0.4);
+  --bayang-kuat: rgba(0, 0, 0, 0.5);
+  --tepi-tombol: rgba(0, 0, 0, 0.28);
+  --ubin-logo: #F3EAD6;
+  --scroll-thumb: #7A5238;
+  --batik-lembut: var(--batik-emas);
+  --tumpal: var(--tumpal-emas);
+
+  --nav-color: #CDBB9A;
+  --nav-mobile-background-color: #24180F;
+  --nav-dropdown-background-color: #2A1D14;
+  --nav-dropdown-color: #D6C6A6;
+
+  /* Variabel template (mengikuti palet di atas) */
+  --background-color: var(--bg-halaman);
+  --surface-color: var(--bg-kartu);
+  --nav-hover-color: var(--emas-teks);
+  --nav-dropdown-hover-color: var(--emas-teks);
+}
+
+/*--------------------------------------------------------------
+# 1b. Palet mode TERANG (batik sogan: coklat di atas kain krem)
+     Dipakai saat perangkat memilih terang, atau saat pengunjung
+     menekan tombol tema. Isi dua blok di bawah HARUS sama.
+--------------------------------------------------------------*/
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --skema: light;
+    --bg-halaman: #FAF5EA;
+    --bg-seksi: #F1E6D0;
+    --bg-kartu: #FFFCF5;
+    --bg-footer: #2A1C14;
+    --default-color: #3B2A20;
+    --heading-color: #2A1B13;
+    --teks-redup: rgba(59, 42, 32, 0.7);
+    --accent-color: #A67C2A;
+    --emas-teks: #8A6420;
+    --emas-teks-hover: #6B4A10;
+    --garis-emas: rgba(138, 100, 32, 0.28);
+    --garis-emas-kuat: rgba(138, 100, 32, 0.55);
+    --bayang: rgba(59, 42, 32, 0.14);
+    --bayang-kuat: rgba(59, 42, 32, 0.24);
+    --tepi-tombol: rgba(110, 74, 16, 0.35);
+    --ubin-logo: #FFFFFF;
+    --scroll-thumb: #B79C74;
+    --batik-lembut: var(--batik-kayu);
+    --tumpal: var(--tumpal-tua);
+
+    --nav-color: #6A5242;
+    --nav-mobile-background-color: #FFFCF5;
+    --nav-dropdown-background-color: #FFFCF5;
+    --nav-dropdown-color: #5A4535;
+  }
+}
+
+:root[data-theme="light"] {
+    --skema: light;
+    --bg-halaman: #FAF5EA;
+    --bg-seksi: #F1E6D0;
+    --bg-kartu: #FFFCF5;
+    --bg-footer: #2A1C14;
+    --default-color: #3B2A20;
+    --heading-color: #2A1B13;
+    --teks-redup: rgba(59, 42, 32, 0.7);
+    --accent-color: #A67C2A;
+    --emas-teks: #8A6420;
+    --emas-teks-hover: #6B4A10;
+    --garis-emas: rgba(138, 100, 32, 0.28);
+    --garis-emas-kuat: rgba(138, 100, 32, 0.55);
+    --bayang: rgba(59, 42, 32, 0.14);
+    --bayang-kuat: rgba(59, 42, 32, 0.24);
+    --tepi-tombol: rgba(110, 74, 16, 0.35);
+    --ubin-logo: #FFFFFF;
+    --scroll-thumb: #B79C74;
+    --batik-lembut: var(--batik-kayu);
+    --tumpal: var(--tumpal-tua);
+
+    --nav-color: #6A5242;
+    --nav-mobile-background-color: #FFFCF5;
+    --nav-dropdown-background-color: #FFFCF5;
+    --nav-dropdown-color: #5A4535;
+}
+
+/*--------------------------------------------------------------
+# 1c. Preset section (footer tetap gelap di kedua mode)
+--------------------------------------------------------------*/
+.light-background {
+  --background-color: var(--bg-seksi);
+  --surface-color: var(--bg-kartu);
+}
+
+.dark-background {
+  --background-color: var(--bg-footer);
+  --default-color: #E6D8BF;
+  --heading-color: #F4E8CE;
+  --surface-color: #2E2018;
+  --accent-color: #C79A3B;
+  --emas-teks: #E2BE6F;
+  --emas-teks-hover: #F5DDA2;
+  --garis-emas: rgba(199, 154, 59, 0.22);
+  --garis-emas-kuat: rgba(199, 154, 59, 0.5);
+}
+
+/*--------------------------------------------------------------
+# 2. Dasar
+--------------------------------------------------------------*/
+html {
+  color-scheme: var(--skema);
+  scrollbar-color: var(--scroll-thumb) var(--bg-halaman);
+}
+
+/* main.css asli memaksa body ke #f8f9fb / #242424 */
+body {
+  background-color: var(--background-color);
+  color: var(--default-color);
+}
+
+::selection {
+  background: rgba(199, 154, 59, 0.38);
+  color: var(--heading-color);
+}
+
+a:hover {
+  color: var(--emas-teks);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--emas-teks);
+  outline-offset: 3px;
+}
+
+/*--------------------------------------------------------------
+# 3. Header, navigasi, dan bingkai tumpal
+--------------------------------------------------------------*/
+.header {
+  background-color: var(--background-color);
+  border-bottom: 1px solid var(--garis-emas-kuat);
+}
+
+/* Bingkai tumpal tipis di bawah header (ciri khas batik/kain) */
+.header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 9px;
+  background: var(--tumpal) repeat-x left top;
+  background-size: 18px 9px;
+  pointer-events: none;
+}
+
+.scrolled .header {
+  box-shadow: 0 8px 24px var(--bayang);
+}
+
+@media (min-width: 1200px) {
+
+  .navmenu li:hover>a,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--nav-hover-color);
+  }
+
+  .navmenu .dropdown ul {
+    border: 1px solid var(--garis-emas);
+    border-radius: 6px;
+    box-shadow: 0 16px 40px var(--bayang-kuat);
+  }
+}
+
+@media (max-width: 1199px) {
+  .mobile-nav-active .navmenu {
+    background: rgba(14, 8, 5, 0.86);
+  }
+
+  .navmenu ul {
+    border-color: var(--garis-emas);
+  }
+
+  .navmenu .dropdown ul ul {
+    background-color: rgba(199, 154, 59, 0.08);
+  }
+
+  .navmenu .dropdown>.dropdown-active {
+    background-color: rgba(199, 154, 59, 0.05);
+  }
+}
+
+/*--------------------------------------------------------------
+# 3b. Tombol tema (dibuat oleh main.js)
+--------------------------------------------------------------*/
+.header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--garis-emas-kuat);
+  color: var(--emas-teks);
+  font-size: 17px;
+  line-height: 0;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.theme-toggle:hover {
+  background: rgba(199, 154, 59, 0.16);
+  border-color: var(--emas);
+}
+
+/* Tombol tema menambah lebar header: rapatkan sedikit menu di layar 1200-1399px */
+@media (min-width: 1200px) {
+  .header .logo {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .navmenu>ul>li {
+    padding: 15px 10px;
+  }
+
+  .header .header-actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .header .header-actions {
+    order: 2;
+    gap: 8px;
+    margin: 0 15px 0 0;
+  }
+
+  .header .header-actions .btn-getstarted {
+    order: 0;
+    margin: 0;
+  }
+}
+
+/* Layar sempit: rapatkan jarak antar tombol header */
+@media (max-width: 575px) {
+  .header .header-actions {
+    gap: 6px;
+    margin-right: 8px;
+  }
+}
+
+/* Layar sangat sempit (<= 360px): rapatkan agar tidak ada geser horizontal */
+@media (max-width: 360px) {
+  .header .header-actions {
+    gap: 4px;
+    margin-right: 4px;
+  }
+
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .header .header-actions .btn-getstarted {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .mobile-nav-toggle {
+    margin-right: 4px;
+  }
+}
+
+/*--------------------------------------------------------------
+# 4. Tombol emas
+--------------------------------------------------------------*/
+.header .btn-getstarted,
+.header .btn-getstarted:focus,
+.hero .btn-get-started,
+.why-us .icon-box .btn-buka {
+  background: var(--emas-grad);
+  color: var(--contrast-color);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 0 var(--tepi-tombol);
+}
+
+.header .btn-getstarted:hover,
+.header .btn-getstarted:focus:hover,
+.hero .btn-get-started:hover,
+.why-us .icon-box .btn-buka:hover {
+  background: var(--emas-grad-hover);
+  color: var(--contrast-color);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 3px rgba(199, 154, 59, 0.22);
+}
+
+.scroll-top {
+  background: var(--emas-grad);
+  box-shadow: 0 4px 14px var(--bayang);
+}
+
+.scroll-top:hover {
+  background: var(--emas-grad-hover);
+}
+
+/*--------------------------------------------------------------
+# 5. Motif batik kawung yang menyatu di latar section
+     (nyawiji: tipis, tone-on-tone, memudar ke bawah)
+--------------------------------------------------------------*/
+section.light-background,
+.section.light-background {
+  background-image:
+    linear-gradient(180deg, transparent 0%, var(--background-color) 92%),
+    var(--batik-lembut);
+  background-size: 100% 100%, 80px 80px;
+  background-repeat: no-repeat, repeat;
+}
+
+/*--------------------------------------------------------------
+# 6. Kartu kategori (why-us) - Official Website / Monitoring Tim Kerja
+--------------------------------------------------------------*/
+.why-us .icon-box {
+  background-color: var(--bg-kartu);
+  border: 1px solid var(--garis-emas);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.why-us .icon-box:hover {
+  border-color: var(--garis-emas-kuat);
+  box-shadow: 0 12px 32px var(--bayang);
+}
+
+.why-us .icon-box i {
+  color: var(--emas-teks);
+  background: rgba(199, 154, 59, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(199, 154, 59, 0.4);
+}
+
+.why-us .icon-box:hover i {
+  color: var(--contrast-color);
+  background: var(--emas);
+  box-shadow: inset 0 0 0 1px var(--emas-teks);
+}
+
+.why-us .icon-box h4 {
+  color: var(--heading-color);
+}
+
+.why-us .why-box {
+  background: var(--emas-grad);
+}
+
+/*--------------------------------------------------------------
+# 7. Kartu layanan (service-card) & judul section
+--------------------------------------------------------------*/
+.section-label {
+  color: var(--emas-teks);
+}
+
+.section-heading h2 {
+  color: var(--heading-color);
+}
+
+.section-heading p {
+  color: var(--teks-redup);
+}
+
+.total-service {
+  background: rgba(199, 154, 59, 0.12);
+  color: var(--emas-teks);
+  border: 1px solid rgba(199, 154, 59, 0.38);
+}
+
+.service-card {
+  background: var(--bg-kartu);
+  border-color: var(--garis-emas);
+}
+
+.service-card:hover {
+  border-color: var(--garis-emas-kuat);
+  box-shadow: 0 12px 30px var(--bayang);
+}
+
+/* Ubin terang agar logo layanan (biasanya untuk latar terang) tetap terbaca */
+.service-image {
+  background: var(--ubin-logo);
+  color: var(--sogan);
+  box-shadow: inset 0 0 0 1px rgba(199, 154, 59, 0.5);
+}
+
+.service-info h3 {
+  color: var(--heading-color);
+}
+
+.service-info p {
+  color: var(--teks-redup);
+}
+
+.service-link {
+  color: var(--emas-teks);
+}
+
+.service-link:hover {
+  color: var(--emas-teks-hover);
+}
+
+/*--------------------------------------------------------------
+# 8. Footer (selalu gelap sebagai "jangkar" halaman)
+--------------------------------------------------------------*/
+.footer.dark-background {
+  background-color: var(--background-color);
+  background-image:
+    linear-gradient(180deg, transparent 0%, var(--background-color) 85%),
+    var(--batik-emas);
+  background-size: 100% 100%, 80px 80px;
+  background-repeat: no-repeat, repeat;
+  border-top: 1px solid var(--garis-emas-kuat);
+}
+
+.footer .copyright {
+  border-top-color: var(--garis-emas);
+}
+
+/*--------------------------------------------------------------
+# 9. Gerak: hormati preferensi "reduce motion"
+--------------------------------------------------------------*/
+@media (prefers-reduced-motion: reduce) {
+  .hero .animated {
+    animation: none;
+  }
+
+  .service-card,
+  .why-us .icon-box,
+  .why-us .icon-box .btn-buka,
+  .theme-toggle,
+  .scroll-top {
+    transition: none;
+  }
+
+  .service-card:hover {
+    transform: none;
+  }
+}
+
+
+/*--------------------------------------------------------------
+# 10. Halaman sub-layanan (administrasi-kepegawaian.html, dst.)
+--------------------------------------------------------------*/
+
+/* 10a. Kartu portal di datastorage.html: seluruh kartu menjadi area klik.
+        Tautan "Buka" direntangkan sampai menutupi kartu, jadi tetap
+        hanya satu tautan (pembaca layar tidak membaca dua kali). */
+.why-us .portal-card {
+  position: relative;
+}
+
+.why-us .portal-card .btn-buka::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Cincin fokus keyboard mengelilingi seluruh kartu, bukan hanya tombol */
+.why-us .portal-card .btn-buka:focus-visible {
+  outline: none;
+}
+
+.why-us .portal-card .btn-buka:focus-visible::after {
+  outline: 2px solid var(--emas-teks);
+  outline-offset: 3px;
+}
+
+/* 10b. Halaman sub-layanan: satu bab per halaman */
+.sub-page {
+  padding: 40px 0 80px;
+}
+
+/* Kartu layanan sejajar dengan logo & menu (sudah di dalam .container) */
+.sub-page .service-section {
+  padding: 0;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: var(--emas-teks);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  gap: 12px;
+  color: var(--emas-teks-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .back-link {
+    transition: gap 0.2s ease, color 0.2s ease;
+  }
+}
+
+@media (max-width: 650px) {
+  .sub-page {
+    padding: 28px 0 56px;
+  }
+
+  /* Judul rata kiri; lencana jumlah layanan pindah ke bawah judul
+     agar tidak menabrak judul yang panjang */
+  .sub-page .section-heading {
+    align-items: flex-start;
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  .sub-page .total-service {
+    position: static;
+    transform: none;
+  }
+}
+
+/* 10c. Penanda menu yang sedang dibuka (Data Storage System > sub-bab).
+        Memakai kelas .is-current, bukan .active, karena .active dipakai
+        main.js untuk membuka/menutup dropdown di tampilan mobile. */
+@media (min-width: 1200px) {
+  .navmenu a.is-current {
+    color: var(--nav-hover-color);
+  }
+
+  .navmenu>ul>li>a.is-current:before {
+    visibility: visible;
+    width: 100%;
+  }
+
+  .navmenu .dropdown ul a.is-current {
+    color: var(--nav-dropdown-hover-color);
+  }
+}
+
+@media (max-width: 1199px) {
+
+  .navmenu a.is-current,
+  .navmenu .dropdown ul a.is-current {
+    color: var(--nav-dropdown-hover-color);
+  }
+}
+
+
+/*--------------------------------------------------------------
+# Header: tata letak & kolom pencarian
+--------------------------------------------------------------*/
+/* Desktop: logo | menu (di tengah) | pencarian | tema + tombol */
+@media (min-width: 1200px) {
+  .header .container {
+    gap: 20px;
+  }
+
+  .header .navmenu {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .header .header-actions .btn-getstarted {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 22px;
+  }
+}
+
+.header .header-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 220px;
+  height: 38px;
+  background: var(--surface-color);
+  border: 1px solid var(--garis-emas-kuat);
+  border-radius: 50px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.header .header-search:focus-within {
+  border-color: var(--emas);
+  box-shadow: 0 0 0 3px rgba(199, 154, 59, 0.22);
+}
+
+.header .header-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--default-color);
+  font-family: var(--nav-font);
+  font-size: 14px;
+  padding: 0 4px 0 16px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.header .header-search-input::placeholder {
+  color: var(--teks-redup);
+  opacity: 1;
+}
+
+.header .header-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.header .header-search-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--emas-teks);
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.header .header-search-btn:hover {
+  color: var(--emas-teks-hover);
+}
+
+/* Daftar hasil */
+.header .header-search-results {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 360px;
+  max-width: calc(100vw - 24px);
+  max-height: 380px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--nav-dropdown-background-color);
+  border: 1px solid var(--garis-emas);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px var(--bayang-kuat);
+  z-index: 1001;
+}
+
+.header .header-search-results[hidden] {
+  display: none;
+}
+
+.header .header-search-results a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--default-color);
+}
+
+.header .header-search-results a:hover,
+.header .header-search-results a.is-active {
+  background: rgba(199, 154, 59, 0.16);
+}
+
+.header .header-search-results .hs-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--nav-font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--heading-color);
+}
+
+.header .header-search-results .hs-title i {
+  font-size: 11px;
+  color: var(--emas-teks);
+}
+
+.header .header-search-results .hs-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--teks-redup);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header .header-search-results .hs-empty {
+  padding: 14px 12px;
+  font-size: 14px;
+  color: var(--teks-redup);
+  text-align: center;
+}
+
+/* Tablet & ponsel: pencarian pindah ke baris sendiri di bawah logo */
+@media (max-width: 1199.98px) {
+  .header .container {
+    flex-wrap: wrap;
+  }
+
+  .header .header-search {
+    order: 4;
+    flex: 1 1 100%;
+    width: 100%;
+    margin-top: 14px;
+  }
+
+  .header .header-search-results {
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Urutan tetap di desktop (menimpa aturan mobile template yang ikut berlaku tepat di 1200px) */
+@media (min-width: 1200px) {
+  .header .logo { order: 0; }
+  .header .navmenu { order: 1; }
+  .header .header-search { order: 2; margin-top: 0; }
+  .header .header-actions { order: 3; margin: 0; }
+}
+
+/* Ponsel: logo lebih kecil agar logo, tombol tema, tombol & menu muat satu baris */
+@media (max-width: 575.98px) {
+  .header {
+    padding: 14px 0;
+  }
+
+  .header .logo h1 {
+    font-size: 22px;
+    white-space: nowrap;
+  }
+
+  .header .header-search {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .header .logo h1 {
+    font-size: 19px;
+  }
+}
+
+
+/* Ukuran header: lega di layar lebar, menyempit bertahap di laptop */
+.header {
+  padding: 26px 0;
+}
+
+.header .header-search {
+  height: 42px;
+  width: 240px;
+}
+
+.header .header-search-input {
+  font-size: 15px;
+  padding-left: 18px;
+}
+
+.header .header-search-btn {
+  width: 46px;
+  font-size: 16px;
+}
+
+@media (min-width: 1200px) {
+  .header .container {
+    gap: 28px;
+  }
+
+  .header .logo h1 {
+    font-size: 32px;
+  }
+
+  .navmenu>ul>li {
+    padding: 15px 14px;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    font-size: 15px;
+  }
+
+  .header .theme-toggle {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .header .container {
+    gap: 16px;
+  }
+
+  .header .logo h1 {
+    font-size: 28px;
+  }
+
+  .navmenu>ul>li {
+    padding: 15px 10px;
+  }
+
+  .header .header-search {
+    width: 200px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1279.98px) {
+  .header .container {
+    gap: 10px;
+  }
+
+  .header .logo h1 {
+    font-size: 25px;
+  }
+
+  .navmenu>ul>li {
+    padding: 15px 8px;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    font-size: 14px;
+  }
+
+  .header .header-search {
+    width: 170px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .header {
+    padding: 16px 0;
+  }
+
+  .header .header-search {
+    height: 42px;
+    width: 100%;
+  }
+}
