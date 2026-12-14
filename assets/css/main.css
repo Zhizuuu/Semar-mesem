@@ -166,6 +166,18 @@ h6 {
   }
 }
 
+/* Mengatur ukuran judul halaman */
+.page-title h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+/* Mengatur ukuran teks paragraf */
+.page-title p {
+  font-size: 16px;
+}
+
 /* PHP Email Form Messages
 ------------------------------*/
 .php-email-form .error-message {
@@ -769,29 +781,34 @@ section,
   position: relative;
 }
 
+/* Judul utama: Tempat Penyimpanan Data */
 .section-title h2 {
-  font-size: 13px;
-  letter-spacing: 1px;
-  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0.5px;
+  font-weight: 600;
   padding: 0;
   margin: 0;
-  color: color-mix(in srgb, var(--default-color), transparent 50%);
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
   display: inline-block;
-  text-transform: uppercase;
-  font-family: var(--default-font);
+  text-transform: none;
+  font-family: 'Poppins', sans-serif;
 }
 
+/* Tulisan Data Storage System */
 .section-title p {
   color: var(--heading-color);
   margin: 10px 0 0 0;
-  font-size: 48px;
-  font-weight: 500;
-  font-family: var(--heading-font);
+  font-size: 42px;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
 }
 
 .section-title p .description-title {
   color: var(--accent-color);
+  font-weight: 700;
 }
+
+
 
 /*--------------------------------------------------------------
 # Hero Section
@@ -1166,6 +1183,43 @@ body {
     border-color: #d9a1aa;
     box-shadow: 0 8px 24px rgba(70, 20, 30, 0.07);
     transform: translateY(-3px);
+}
+
+/* Link seluruh card */
+.service-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+/* Card */
+.service-card {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* Informasi card */
+.service-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  position: relative;
+  top: 15px;
+  transform: translateY(-10px);
+  padding-left: 10px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  height: 100%;
+}
+
+/* Hover judul */
+.service-card-link:hover .service-info h3 {
+  color: var(--accent-color);
+  transition: 0.3s ease;
 }
 
 /* IMAGE */
