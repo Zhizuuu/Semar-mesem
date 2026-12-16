@@ -2072,24 +2072,14 @@ button:focus-visible {
 }
 
 /*--------------------------------------------------------------
-# 3. Header, navigasi, dan bingkai tumpal
+# 3. Header & navigasi
+     (garis emas dan bingkai tumpal lama sudah dihapus; pemisah
+      header sekarang berupa bayangan lembut, lihat juga bagian
+      "Header menyatu dengan hero" di paling bawah file ini)
 --------------------------------------------------------------*/
 .header {
   background-color: var(--background-color);
-  border-bottom: 1px solid var(--garis-emas-kuat);
-}
-
-/* Bingkai tumpal tipis di bawah header (ciri khas batik/kain) */
-.header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -9px;
-  height: 9px;
-  background: var(--tumpal) repeat-x left top;
-  background-size: 18px 9px;
-  pointer-events: none;
+  box-shadow: 0 4px 20px var(--bayang);
 }
 
 .scrolled .header {
@@ -2452,7 +2442,7 @@ section.light-background,
   }
 }
 
-@media (max-width: 650px) {
+@media (max-width: 767.98px) {
   .sub-page {
     padding: 28px 0 56px;
   }
@@ -2799,4 +2789,83 @@ section.light-background,
     height: 42px;
     width: 100%;
   }
+}
+
+
+/*--------------------------------------------------------------
+# Header menyatu dengan hero (beranda) + bayangan lembut saat scroll
+     - Di paling atas halaman: header transparan, hero ditarik ke
+       belakang header sehingga warna dan motif kawungnya menerus.
+     - Setelah di-scroll (class .scrolled di <body>, diatur main.js):
+       header berwarna solid dengan bayangan lembut.
+     - --header-h diisi otomatis oleh main.js (tinggi header asli).
+     - Halaman lain tanpa hero tetap memakai header solid dengan
+       bayangan halus permanen (lihat bagian 3).
+--------------------------------------------------------------*/
+.index-page .header {
+  background-color: transparent;
+  box-shadow: none;
+  margin-bottom: calc(var(--header-h, 94px) * -1);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.index-page .hero {
+  padding-top: calc(60px + var(--header-h, 94px));
+}
+
+.index-page.scrolled .header {
+  background-color: var(--bg-halaman);
+  box-shadow: 0 6px 24px var(--bayang);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .index-page .header {
+    transition: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# 11. Wayang mengambang di kanan "Follow Us"
+--------------------------------------------------------------*/
+.footer .row > div:last-child {
+  position: relative;
+  min-height: 114px; /* ruang untuk wayang dan bayangannya */
+}
+
+.footer .row > div:last-child::before,
+.footer .row > div:last-child::after {
+  content: "";
+  position: absolute;
+  left: 145px;
+  width: 65px;
+  pointer-events: none;
+}
+
+.footer .row > div:last-child::after {
+  top: 0;
+  height: 100px;
+  background: url("../img/wayang-sekartaji.png") center / contain no-repeat;
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .5));
+  animation: wayang-melayang 2.8s ease-in-out infinite alternate;
+}
+
+/* Pendar di bawah wayang, mengecil saat wayang naik */
+.footer .row > div:last-child::before {
+  top: 105px;
+  height: 8px;
+  background: radial-gradient(closest-side, rgba(214, 170, 80, .6), transparent);
+  animation: wayang-pendar 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes wayang-melayang {
+  to { transform: translateY(-10px); }
+}
+
+@keyframes wayang-pendar {
+  to { transform: scaleX(.6); opacity: .45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer .row > div:last-child::before,
+  .footer .row > div:last-child::after { animation: none; }
 }

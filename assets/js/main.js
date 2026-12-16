@@ -98,17 +98,42 @@
   }
 })();
 
+/**
+ * Tinggi header -> variabel CSS --header-h
+ * Dipakai CSS beranda agar hero bisa ditarik ke belakang header transparan
+ * dengan tepat. Tinggi header berbeda di desktop dan ponsel (kolom pencarian
+ * pindah ke baris sendiri), jadi diukur otomatis dan diperbarui saat berubah.
+ */
+(function() {
+  "use strict";
+  var header = document.getElementById('header');
+  if (!header) return;
+
+  function setHeaderHeight() {
+    document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  }
+
+  setHeaderHeight();
+  window.addEventListener('load', setHeaderHeight);
+  window.addEventListener('resize', setHeaderHeight);
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(setHeaderHeight).observe(header);
+  }
+})();
+
 (function() {
   "use strict";
 
   /**
    * Apply .scrolled class to the body as the page is scrolled down
+   * (ambang 10px agar header cepat berubah dari transparan menjadi solid)
    */
   function toggleScrolled() {
     const selectBody = document.querySelector('body');
     const selectHeader = document.querySelector('#header');
     if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
-    window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
+    window.scrollY > 10 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
   }
 
   document.addEventListener('scroll', toggleScrolled);
