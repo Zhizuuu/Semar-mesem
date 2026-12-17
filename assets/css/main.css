@@ -2350,11 +2350,17 @@ section.light-background,
 .footer.dark-background {
   background-color: var(--background-color);
   background-image:
-    linear-gradient(180deg, transparent 0%, var(--background-color) 85%),
-    var(--batik-emas);
-  background-size: 100% 100%, 80px 80px;
+    linear-gradient(180deg, transparent 65%, color-mix(in srgb, var(--background-color) 60%, transparent)),
+    url("../img/batik-footer.svg");
+  background-size: 100% 100%, 200px auto;
   background-repeat: no-repeat, repeat;
   border-top: 1px solid var(--garis-emas-kuat);
+}
+
+@media (max-width: 768px) {
+  .footer.dark-background {
+    background-size: 100% 100%, 150px auto;
+  }
 }
 
 .footer .copyright {
@@ -2868,4 +2874,11 @@ section.light-background,
 @media (prefers-reduced-motion: reduce) {
   .footer .row > div:last-child::before,
   .footer .row > div:last-child::after { animation: none; }
+}
+
+
+/* Sudut kartu lebih membulat */
+.why-us .icon-box,
+.why-us .portal-card .btn-buka::after {
+  border-radius: 20px;
 }
