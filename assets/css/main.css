@@ -2370,8 +2370,211 @@ section.light-background,
   color: var(--emas-teks-hover);
 }
 
+.monitoring-heading {
+    text-align: center;
+    margin: 55px auto 38px;
+    max-width: 750px;
+}
+
+.monitoring-heading h2 {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 42px !important;
+    font-weight: 800 !important;
+    letter-spacing: -1.8px;
+    line-height: 1.15;
+    color: #3B3025 !important;
+    margin: 0 0 14px !important;
+}
+
+.monitoring-heading p {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    line-height: 1.7;
+    color: #93816A;
+    margin: 0;
+}
+
+@media (max-width: 576px) {
+    .monitoring-heading {
+        margin: 40px auto 28px;
+        padding: 0 15px;
+    }
+
+    .monitoring-heading h2 {
+        font-size: 32px !important;
+    }
+
+    .monitoring-heading p {
+        font-size: 13px;
+    }
+}
+
+
+/* =================================
+8. MODERN ARCHIVE CARD - TIM IPDS
+================================= */
+
+.archive-container {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+
+    width: 100%;
+    max-width: 100%;
+    margin: 25px 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CARD */
+.archive-container .archive-card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 115px;
+    padding: 18px 20px;
+
+    gap: 16px;
+
+    background: rgba(255, 253, 247, 0.95);
+    border: 1px solid #E8DDC8;
+    border-radius: 13px;
+
+    text-decoration: none !important;
+    box-sizing: border-box;
+
+    box-shadow: 0 3px 12px rgba(83, 65, 36, 0.035);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+/* ICON BOX */
+.archive-container .archive-icon {
+    flex: 0 0 62px;
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #F3EBDD;
+    border: 1px solid #E9DCC3;
+    border-radius: 12px;
+
+    transition: all 0.3s ease;
+}
+
+.archive-container .archive-icon i {
+    font-size: 27px;
+    color: #94733F;
+}
+
+/* TEXT */
+.archive-container .archive-info {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+}
+
+/* YEAR */
+.archive-container .archive-year {
+    display: block;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+
+    color: #A18551;
+    letter-spacing: 1.3px;
+
+    margin-bottom: 3px;
+}
+
+/* TITLE */
+.archive-container .archive-info h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+
+    color: #403528;
+
+    margin: 0 0 4px;
+    line-height: 1.3;
+}
+
+/* DESCRIPTION */
+.archive-container .archive-info p {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+
+    line-height: 1.5;
+    color: #82796D;
+
+    margin: 0;
+}
+
+/* HOVER EFFECT */
+.archive-container .archive-card:hover {
+    transform: translateY(-4px);
+
+    background: #FFFCF5;
+    border-color: #C5A66F;
+
+    box-shadow: 0 9px 22px rgba(83, 65, 36, 0.10);
+}
+
+.archive-container .archive-card:hover .archive-icon {
+    background: #E9DCC3;
+    transform: scale(1.04);
+}
+
+/* TABLET */
+@media (max-width: 991px) {
+    .archive-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+    .archive-container {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .archive-container .archive-card {
+        min-height: 105px;
+        padding: 15px;
+    }
+
+    .archive-container .archive-icon {
+        flex-basis: 55px;
+        width: 55px;
+        height: 55px;
+    }
+
+    .archive-container .archive-icon i {
+        font-size: 24px;
+    }
+}
+
+
+
+
 /*--------------------------------------------------------------
-# 8. Footer (selalu gelap sebagai "jangkar" halaman)
+# 9. Footer (selalu gelap sebagai "jangkar" halaman)
 --------------------------------------------------------------*/
 .footer.dark-background {
   background-color: var(--background-color);
