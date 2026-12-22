@@ -45,7 +45,7 @@ window.SEMAR_SEARCH_INDEX = [
  {
   "t": "Umum",
   "d": "Monitoring Tim Kerja",
-  "u": "https://umum2025.my.canva.site/umum25",
+  "u": "Monitoring_TimUmum.html",
   "c": "Menu"
  },
  {
@@ -75,7 +75,7 @@ window.SEMAR_SEARCH_INDEX = [
  {
   "t": "Statistik Distribusi",
   "d": "Monitoring Tim Kerja",
-  "u": "https://kostkeramik.my.canva.site/3518distribusi25",
+  "u": "Monitoring_TimStatistikDistribusi.html",
   "c": "Menu"
  },
  {
@@ -335,5 +335,8 @@ window.SEMAR_SEARCH_INDEX = [
   "d": "Link ke Aplikasi TUKIN",
   "u": "https://tkonline.bps.go.id/",
   "c": "Sistem Keuangan"
- }
+ },
+ {"t": "Monitoring Evaluasi", "d": "Tim Statistik Distribusi", "u": "Monitoring_Distribusi_Monev.html", "c": "Menu"},
+ {"t": "Data Release", "d": "Tim Statistik Distribusi", "u": "Monitoring_Distribusi_DataRelease.html", "c": "Menu"},
+ {"t": "Surat Penting", "d": "Tim Statistik Distribusi", "u": "Monitoring_Distribusi_SuratPenting.html", "c": "Menu"}
 ];
