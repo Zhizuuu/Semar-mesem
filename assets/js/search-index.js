@@ -87,7 +87,7 @@ window.SEMAR_SEARCH_INDEX = [
  {
   "t": "Sakip, ZI, dan EPSS",
   "d": "Monitoring Tim Kerja",
-  "u": "https://s.id/rbzi-3518",
+  "u": "Monitoring_TimSakip.html",
   "c": "Menu"
  },
  {
