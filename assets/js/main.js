@@ -304,7 +304,7 @@
   var data = window.SEMAR_SEARCH_INDEX || [];
   if (!form || !input || !list) return;
 
-  var MAX = 8;
+  var MAX = 15;
   var active = -1;
 
   function norm(str) {

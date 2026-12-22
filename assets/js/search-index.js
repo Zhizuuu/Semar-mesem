@@ -51,25 +51,25 @@ window.SEMAR_SEARCH_INDEX = [
  {
   "t": "Humas, Pojok Statistik, dan PSS",
   "d": "Monitoring Tim Kerja",
-  "u": "https://umum2025.my.canva.site/humas2025",
+  "u": "Monitoring_TimHumasPSS.html",
   "c": "Menu"
  },
  {
   "t": "IPDS",
   "d": "Monitoring Tim Kerja",
-  "u": "https://lezitech.my.canva.site/tim-ipds",
+  "u": "Monitoring_TimIPDS.html",
   "c": "Menu"
  },
  {
   "t": "Statistik Sosial",
   "d": "Monitoring Tim Kerja",
-  "u": "https://s.id/sosial3518_2025",
+  "u": "Monitoring_TimStatistikSosial.html",
   "c": "Menu"
  },
  {
   "t": "Statistik Produksi",
   "d": "Monitoring Tim Kerja",
-  "u": "https://s.id/HANSO3518",
+  "u": "Monitoring_TimStatistikProduksi.html",
   "c": "Menu"
  },
  {
@@ -81,7 +81,7 @@ window.SEMAR_SEARCH_INDEX = [
  {
   "t": "Nerwilis",
   "d": "Monitoring Tim Kerja",
-  "u": "https://s.id/3518_nerwilis",
+  "u": "Monitoring_TimNerwilis.html",
   "c": "Menu"
  },
  {
@@ -338,5 +338,15 @@ window.SEMAR_SEARCH_INDEX = [
  },
  {"t": "Monitoring Evaluasi", "d": "Tim Statistik Distribusi", "u": "Monitoring_Distribusi_Monev.html", "c": "Menu"},
  {"t": "Data Release", "d": "Tim Statistik Distribusi", "u": "Monitoring_Distribusi_DataRelease.html", "c": "Menu"},
- {"t": "Surat Penting", "d": "Tim Statistik Distribusi", "u": "Monitoring_Distribusi_SuratPenting.html", "c": "Menu"}
+ {"t": "Surat Penting", "d": "Tim Statistik Distribusi", "u": "Monitoring_Distribusi_SuratPenting.html", "c": "Menu"},
+ {"t": "Humas", "d": "Humas, Pojok Statistik, dan PSS", "u": "Monitoring_Humas.html", "c": "Menu"},
+ {"t": "Pojok Statistik", "d": "Humas, Pojok Statistik, dan PSS", "u": "Monitoring_PojokStatistik.html", "c": "Menu"},
+ {"t": "PSS", "d": "Humas, Pojok Statistik, dan PSS", "u": "Monitoring_PSS.html", "c": "Menu"},
+ {"t": "HUMAS 2024", "d": "Storage Humas tahun 2024", "u": "https://drive.google.com/drive/folders/1vVfJ13NRx1SCmOJqyc3GBn9d7ad-SR3A", "c": "Humas"},
+ {"t": "HUMAS 2025", "d": "Storage Humas tahun 2025", "u": "https://drive.google.com/drive/folders/1Zfjjz587b-JzquIW41ifJBaKmObMwn4C", "c": "Humas"},
+ {"t": "HUMAS 2026", "d": "Storage Humas tahun 2026", "u": "https://drive.google.com/drive/folders/1f2PZcvLGUa7by-fqWIIpvyBAmV_9dG4K", "c": "Humas"},
+ {"t": "BAHAN PAPARAN", "d": "Storage bahan paparan", "u": "https://drive.google.com/drive/folders/1FVoFnI8mKtxvM0plM9q1GaJcxdefD_-k", "c": "Humas"},
+ {"t": "DAPUR HUMAS 3518", "d": "Storage Dapur Humas 3518", "u": "https://drive.google.com/drive/folders/1lUtJd18ysBdxB-pvIM58X4ndfTx3OdzG", "c": "Humas"},
+ {"t": "LAPORAN", "d": "Storage laporan Humas", "u": "https://drive.google.com/drive/folders/1dJWNS3BrPXVihBR5HBzLk-iTas-AsfBP", "c": "Humas"},
+ {"t": "SURAT PUBLISITAS", "d": "Storage surat publisitas", "u": "https://drive.google.com/drive/folders/1w50s2CBPXi6aTrVo41NiBCp7nIxlphoo", "c": "Humas"}
 ];
